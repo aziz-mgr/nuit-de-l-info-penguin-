@@ -1,0 +1,10 @@
+{
+  "name": "glitch-the-human-exe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GLITCH: THE HUMAN.exe, a DOM-based browser game (Nuit de l'Info). No build step.",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js"
+  }
+}

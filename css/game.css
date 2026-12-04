@@ -1,0 +1,668 @@
+/* =====================================================================
+   GAME.CSS — Design system, cinematic, DOM world, characters.
+   Every world object below is a REAL semantic HTML element.
+   ===================================================================== */
+
+:root {
+  /* CYBER-ICE palette */
+  --night: #050b1f;
+  --deep: #0b2350;
+  --ice: #bfefff;
+  --cyan: #3ee6ff;
+  --violet: #8b5cf6;
+  --danger: #ff3d6e;
+  --fish: #ffb347;
+  --snow: #eefaff;
+  /* game tokens, mapped onto the palette */
+  --g-bg: var(--night);
+  --g-bg2: #0a1736;
+  --g-ink: #e6f6ff;
+  --g-dim: #8fa8cc;
+  --g-blue: #2f7bff;
+  --g-cyan: var(--cyan);
+  --g-purple: var(--violet);
+  --g-red: var(--danger);
+  --g-green: #34f5a2;
+  --g-amber: var(--fish);
+  --font-game: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+  /* per-theme (overridden by .theme-*) */
+  --c1: var(--g-cyan);
+  --c2: var(--g-blue);
+  --c3: var(--g-purple);
+  --plat: #0f1a33;
+  --plat2: #13244a;
+  --ice-1: #2a6db5; --ice-2: #143f7d; --ice-3: #0b2350;
+}
+
+/* ---------- Mode switching ---------- */
+.cinematic, .viewport, .hud, .world-prompt, .touch { display: none; }
+body.mode-cinematic .cinematic { display: block; }
+body.mode-game .viewport, body.mode-menu .viewport { display: block; }
+body.mode-game .hud { display: flex; }
+body.mode-game .world-prompt { display: block; }
+body.mode-game, body.mode-menu, body.mode-cinematic.dark { background: var(--g-bg); overflow: hidden; }
+body.mode-game .site, body.mode-menu .site { display: none; }
+body.mode-game .consent, body.mode-menu .consent { display: none; }
+body.mode-cinematic { overflow: hidden; }
+
+/* =====================================================================
+   CINEMATIC
+   ===================================================================== */
+.cinematic { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+.cinematic > * { position: absolute; inset: 0; }
+.cine-noise { opacity: 0; background-image: repeating-radial-gradient(circle at 17% 32%, rgba(255,255,255,.06) 0 1px, transparent 1px 3px); mix-blend-mode: screen; transition: opacity .6s; animation: noiseMove .2s steps(4) infinite; }
+@keyframes noiseMove { 0% { transform: translate(0,0); } 25% { transform: translate(-8px, 4px); } 50% { transform: translate(6px, -6px); } 75% { transform: translate(-4px, 8px); } }
+.cine-scan { opacity: 0; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.25) 0 2px, transparent 2px 4px); transition: opacity .6s; }
+.cinematic.s2 .cine-noise { opacity: .25; }
+.cinematic.s3 .cine-noise { opacity: .7; }
+.cinematic.s3 .cine-scan, .cinematic.s4 .cine-scan, .cinematic.s5 .cine-scan { opacity: .6; }
+.cinematic.rgb-split::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: screen; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,0,60,.12), transparent 30%, transparent 70%, rgba(0,200,255,.12));
+  animation: rgbJit .1s steps(2) infinite;
+}
+@keyframes rgbJit { 50% { transform: translateX(6px); } }
+
+.cine-code { overflow: hidden; font: 12px/1.35 var(--font-mono); color: #34f5a2; opacity: 0; white-space: pre; padding: 20px; text-shadow: 0 0 6px rgba(52,245,162,.6); transition: opacity .5s; }
+.cine-code.on { opacity: .85; }
+.cine-code span.hl { color: #ff2d55; }
+
+.cine-errors > .err-win {
+  position: absolute; width: min(440px, 86vw); background: #0a0d1d; border: 1px solid #ff2d55;
+  box-shadow: 0 0 0 1px #000, 0 10px 40px rgba(255,45,85,.35); font: 600 14px var(--font-mono); color: #ffd7df;
+  animation: errIn .18s steps(3) both;
+}
+.err-win .err-bar { background: #ff2d55; color: #fff; padding: 4px 8px; font-size: 11px; display: flex; justify-content: space-between; letter-spacing: .1em; }
+.err-win .err-body { padding: 14px 14px 16px; }
+@keyframes errIn { 0% { transform: scale(.6) skewX(20deg); opacity: 0; } 60% { transform: scale(1.04) skewX(-4deg); opacity: 1; } 100% { transform: none; } }
+
+.cine-warning { display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(5,6,15,.82); gap: 14px; text-align: center; padding: 20px; }
+.cine-warning.on { display: flex; }
+.warn-label { font: 800 18px var(--font-mono); letter-spacing: .4em; color: var(--g-red); animation: blink 1s steps(2) infinite; }
+.warn-text { font: 900 clamp(26px, 5vw, 64px) var(--font-game); color: #fff; letter-spacing: .02em; position: relative; max-width: 18ch; }
+.glitch-text { position: relative; }
+.glitch-text::before, .glitch-text::after,
+.warn-text::before, .warn-text::after {
+  content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; overflow: hidden;
+  opacity: .75; mix-blend-mode: screen; pointer-events: none;
+}
+.warn-text::before, .glitch-text::before { color: #ff2d55; transform: translate(-3px, 0); clip-path: inset(0 0 55% 0); animation: gTop 1.6s steps(8) infinite; }
+.warn-text::after, .glitch-text::after { color: #3cf2ff; transform: translate(3px, 0); clip-path: inset(55% 0 0 0); animation: gBot 1.2s steps(6) infinite; }
+@keyframes gTop { 0%,100% { clip-path: inset(0 0 60% 0); } 20% { clip-path: inset(10% 0 70% 0); transform: translate(-6px, -2px); } 40% { clip-path: inset(30% 0 40% 0); } 60% { clip-path: inset(5% 0 80% 0); transform: translate(4px, 0); } }
+@keyframes gBot { 0%,100% { clip-path: inset(60% 0 0 0); } 30% { clip-path: inset(70% 0 5% 0); transform: translate(6px, 2px); } 70% { clip-path: inset(50% 0 30% 0); transform: translate(-4px, 0); } }
+@keyframes blink { 50% { opacity: .2; } }
+
+.cine-core { display: none; background: radial-gradient(ellipse at 50% 40%, #1a0626 0%, #05060f 70%); align-items: center; justify-content: center; flex-direction: column; }
+.cine-core.on { display: flex; }
+.cine-city { position: absolute !important; left: 0; right: 0; bottom: 0; top: auto !important; height: 34vh; opacity: .55;
+  background:
+    linear-gradient(to top, #05060f 0%, transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(155,92,255,.18) 22px 24px),
+    linear-gradient(to top, #12051f 0, #12051f 40%, transparent 40%) 0 0 / 90px 100%,
+    linear-gradient(to top, #1a0830 0, #1a0830 65%, transparent 65%) 40px 0 / 130px 100%,
+    linear-gradient(to top, #230a3c 0, #230a3c 85%, transparent 85%) 10px 0 / 210px 100%;
+}
+.core-line { position: relative; z-index: 2; font: 600 clamp(18px, 2.6vw, 30px) var(--font-mono); color: #ffd1e6; text-shadow: 0 0 18px rgba(255,45,85,.6); text-align: center; min-height: 2.6em; max-width: 30ch; margin-top: 34px; padding: 0 20px; }
+
+/* ---------- The CORE eye (reused in-game) ---------- */
+.core-eye { position: relative; width: 180px; height: 180px; display: grid; place-items: center; }
+.core-eye.big { width: min(320px, 56vw); height: min(320px, 56vw); }
+.core-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,45,85,.6); box-shadow: 0 0 30px rgba(255,45,85,.35), inset 0 0 30px rgba(155,92,255,.35); }
+.core-ring.r1 { animation: spin 14s linear infinite; border-style: dashed; }
+.core-ring.r2 { inset: 12%; border-color: rgba(155,92,255,.8); animation: spin 9s linear infinite reverse; border-width: 3px; border-top-color: transparent; }
+.core-ring.r3 { inset: 24%; border-color: rgba(255,45,85,.9); animation: spin 5s linear infinite; border-left-color: transparent; border-right-color: transparent; }
+.core-iris { position: absolute; inset: 34%; border-radius: 50%; background: radial-gradient(circle, #ff8fb1 0%, #ff2d55 35%, #6b0a3c 70%, #1a0626 100%); box-shadow: 0 0 60px #ff2d55, 0 0 120px rgba(155,92,255,.6); animation: irisPulse 3s ease-in-out infinite; display: grid; place-items: center; }
+.core-pupil { width: 22%; height: 60%; background: #05060f; border-radius: 50%; box-shadow: 0 0 10px #000; animation: pupilLook 6s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes irisPulse { 50% { transform: scale(1.08); filter: brightness(1.3); } }
+@keyframes pupilLook { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-30%); } 60% { transform: translateX(25%) scaleY(.9); } }
+
+.cine-ping { display: none; background: radial-gradient(ellipse at 50% 50%, #071a33 0%, #05060f 70%); flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 20px; pointer-events: auto; }
+.cine-ping.on { display: flex; }
+.sysfail { font: 800 clamp(16px, 2.4vw, 26px) var(--font-mono); color: var(--g-cyan); letter-spacing: .14em; text-align: center; min-height: 2.6em; margin: 0; white-space: pre-line; }
+.ping-reveal { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; justify-content: center; opacity: 0; transform: translateY(20px); transition: all .8s cubic-bezier(.2,.9,.2,1); }
+.ping-reveal.on { opacity: 1; transform: none; }
+.ping-portrait { width: 160px; height: 190px; filter: drop-shadow(0 0 30px rgba(60,242,255,.5)); }
+.ping-portrait svg { width: 100%; height: 100%; }
+.id-card { margin: 0; font: 13px var(--font-mono); border: 1px solid rgba(60,242,255,.4); background: rgba(10,25,50,.6); padding: 18px 22px; min-width: min(380px, 86vw); position: relative; }
+.id-card::before { content: "PROFILE // SCAN"; position: absolute; top: -9px; left: 12px; background: #05060f; padding: 0 8px; font-size: 10px; letter-spacing: .3em; color: var(--g-cyan); }
+.id-card > div { display: flex; justify-content: space-between; gap: 18px; padding: 7px 0; border-bottom: 1px dashed rgba(60,242,255,.15); opacity: 0; transform: translateX(-10px); transition: all .4s; }
+.id-card > div.on { opacity: 1; transform: none; }
+.id-card dt { color: var(--g-dim); letter-spacing: .14em; }
+.id-card dd { margin: 0; color: #fff; font-weight: 700; text-align: right; }
+.id-card dd.ok { color: var(--g-green); }
+.id-card dd.warn { color: var(--g-amber); }
+#cine-continue { opacity: 0; pointer-events: none; transition: opacity .6s; }
+#cine-continue.on { opacity: 1; pointer-events: auto; }
+
+/* =====================================================================
+   GENERIC GAME BUTTON — frosted ice glass
+   ===================================================================== */
+.btn-game {
+  font: 700 15px var(--font-mono); letter-spacing: .14em; color: var(--g-ink); cursor: pointer;
+  background: linear-gradient(180deg, rgba(191,239,255,.16), rgba(62,230,255,.04));
+  border: 1px solid rgba(191,239,255,.45); border-top-color: rgba(238,250,255,.8); padding: 14px 28px; position: relative;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 22px rgba(62,230,255,.08);
+  transition: background .2s, color .2s, transform .15s;
+}
+.btn-game:hover, .btn-game:focus-visible { background: linear-gradient(180deg, rgba(62,230,255,.32), rgba(62,230,255,.1)); color: #fff; outline: none; transform: translateX(3px); }
+.btn-game:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.btn-game.danger { border-color: rgba(255,61,110,.7); background: linear-gradient(180deg, rgba(255,61,110,.22), rgba(255,61,110,.05)); }
+.btn-game.small { padding: 9px 16px; font-size: 12px; }
+
+/* =====================================================================
+   CYBER-ICE THEMES
+   Each sector sets its neon (--c1..3), ice material (--ice-1..3) and
+   backdrop colours. Applied to the level <section>, #viewport and modals.
+   ===================================================================== */
+.theme-logic {
+  --c1: #3ee6ff; --c2: #5aa8ff; --c3: #8b5cf6;
+  --ice-1: #2a6db5; --ice-2: #143f7d; --ice-3: #0b2350; --snow: #eefaff;
+  --sky-1: #050b1f; --sky-2: #0e2d63; --aur-1: rgba(62,230,255,.5); --aur-2: rgba(80,255,190,.32);
+  --glacier: #1d4680; --berg: #12356b; --sea-1: #0b2a5c; --sea-2: #050b1f; --lights: rgba(62,230,255,.6);
+  --plat: var(--ice-3); --plat2: var(--ice-2);
+}
+.theme-buglab {
+  --c1: #34f5a2; --c2: #3ee6ff; --c3: #b4ff4b;
+  --ice-1: #1f6f78; --ice-2: #10424f; --ice-3: #08242e; --snow: #e6fff6;
+  --sky-1: #020c0d; --sky-2: #08302f; --aur-1: rgba(52,245,162,.3); --aur-2: rgba(62,230,255,.22);
+  --glacier: #0d3b3c; --berg: #062224; --sea-1: #0a3a36; --sea-2: #020c0d; --lights: rgba(52,245,162,.75);
+  --plat: var(--ice-3); --plat2: var(--ice-2);
+}
+.theme-cyber {
+  --c1: #ff3d6e; --c2: #5aa8ff; --c3: #ff8a3c;
+  --ice-1: #3b5687; --ice-2: #22345e; --ice-3: #121b38; --snow: #f3f6ff;
+  --sky-1: #0d0614; --sky-2: #3a1430; --aur-1: rgba(255,61,110,.32); --aur-2: rgba(139,92,246,.22);
+  --glacier: #2a1c3c; --berg: #1d1430; --sea-1: #2a0f24; --sea-2: #0a0510; --lights: rgba(255,61,110,.65);
+  --plat: var(--ice-3); --plat2: var(--ice-2);
+}
+.theme-ai {
+  --c1: #b48bff; --c2: #3ee6ff; --c3: #ff4fd8;
+  --ice-1: #4b3a9e; --ice-2: #2a1f66; --ice-3: #140d3a; --snow: #f1ecff;
+  --sky-1: #07041a; --sky-2: #241056; --aur-1: rgba(139,92,246,.6); --aur-2: rgba(62,230,255,.32);
+  --glacier: #2a1d63; --berg: #1c1350; --sea-1: #1e1050; --sea-2: #07041a; --lights: rgba(180,139,255,.75);
+  --plat: var(--ice-3); --plat2: var(--ice-2);
+}
+
+/* =====================================================================
+   VIEWPORT + PARALLAX (aurora · glaciers · skyline · sea · snow)
+   Layers are wider than the screen by one tile and moved with
+   translate3d (see Game.camera), so scrolling never repaints them.
+   ===================================================================== */
+.viewport { position: fixed; inset: 0; overflow: hidden; z-index: 1;
+  background: linear-gradient(180deg, var(--sky-1, #050b1f) 0%, var(--sky-2, #0b2350) 72%, var(--sea-2, #050b1f) 100%); }
+.parallax { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.px-layer { position: absolute; left: 0; top: 0; bottom: 0; will-change: transform; }
+.world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.flash { position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: 0; background: #fff; transition: opacity .25s; }
+.flash.on { opacity: .5; transition: none; }
+.flash.red { background: var(--danger); }
+.flash.blue { background: var(--cyan); }
+.viewport.frozen-fx::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; box-shadow: inset 0 0 160px rgba(62,230,255,.55); background: rgba(191,239,255,.07); }
+
+/* sky: stars (tile 300) + aurora ribbons */
+.px-sky { width: calc(100% + 300px);
+  background-image:
+    radial-gradient(1.3px 1.3px at 40px 60px, rgba(255,255,255,.9), transparent),
+    radial-gradient(1px 1px at 130px 22px, rgba(191,239,255,.8), transparent),
+    radial-gradient(1.5px 1.5px at 212px 108px, rgba(255,255,255,.75), transparent),
+    radial-gradient(1px 1px at 268px 168px, rgba(191,239,255,.6), transparent),
+    radial-gradient(1px 1px at 92px 150px, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.2px 1.2px at 178px 190px, rgba(255,255,255,.4), transparent);
+  background-size: 300px 220px;
+  -webkit-mask-image: linear-gradient(#000 0 40%, transparent 72%); mask-image: linear-gradient(#000 0 40%, transparent 72%); }
+.aurora { position: absolute; left: 0; right: 0; top: 2%; height: 46%; pointer-events: none; opacity: .75; will-change: transform, opacity; }
+.aurora.a1 { background: radial-gradient(ellipse 34% 30% at 26% 46%, var(--aur-1), transparent 70%), radial-gradient(ellipse 30% 22% at 58% 30%, var(--aur-2), transparent 72%); animation: auroraA 18s ease-in-out infinite alternate; }
+.aurora.a2 { background: radial-gradient(ellipse 40% 18% at 72% 52%, var(--aur-1), transparent 70%), radial-gradient(ellipse 22% 26% at 10% 24%, var(--aur-2), transparent 72%); animation: auroraB 23s ease-in-out infinite alternate; opacity: .55; }
+.aurora.a3 { top: 0; height: 30%; background: repeating-linear-gradient(90deg, transparent 0 18px, color-mix(in srgb, var(--aur-1) 40%, transparent) 18px 20px, transparent 20px 44px);
+  -webkit-mask-image: radial-gradient(ellipse 50% 70% at 40% 100%, #000, transparent 70%); mask-image: radial-gradient(ellipse 50% 70% at 40% 100%, #000, transparent 70%); animation: auroraC 16s ease-in-out infinite alternate; opacity: .5; }
+@keyframes auroraA { from { transform: translateX(-4%) scaleY(.9); opacity: .55; } to { transform: translateX(6%) scaleY(1.15); opacity: .85; } }
+@keyframes auroraB { from { transform: translateX(5%) skewX(8deg); opacity: .35; } to { transform: translateX(-6%) skewX(-6deg); opacity: .7; } }
+@keyframes auroraC { from { transform: translateX(-3%); opacity: .25; } to { transform: translateX(4%); opacity: .6; } }
+
+/* distant glaciers (tile 1600) */
+.px-far { width: calc(100% + 1600px); top: auto; height: 44%; bottom: 17%; opacity: .9;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--glacier) 55%, #bfefff) 0%, var(--glacier) 30%, color-mix(in srgb, var(--glacier) 60%, var(--sky-2)) 100%);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'><path d='M0 300V178L70 150L120 168L210 92L262 120L300 104L380 40L430 78L470 66L560 140L640 112L700 130L790 58L850 90L900 76L990 150L1060 120L1130 138L1210 48L1270 86L1330 70L1420 140L1500 118L1600 178V300Z'/></svg>") 0 100% / 1600px 100% repeat-x;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'><path d='M0 300V178L70 150L120 168L210 92L262 120L300 104L380 40L430 78L470 66L560 140L640 112L700 130L790 58L850 90L900 76L990 150L1060 120L1130 138L1210 48L1270 86L1330 70L1420 140L1500 118L1600 178V300Z'/></svg>") 0 100% / 1600px 100% repeat-x; }
+
+/* mid layer: per-sector skyline (tile 1400) */
+.px-mid { width: calc(100% + 1400px); top: auto; height: 40%; bottom: 13%;
+  background: radial-gradient(circle, var(--lights) 0 1.3px, transparent 1.8px) 0 0 / 28px 26px, linear-gradient(180deg, color-mix(in srgb, var(--berg) 70%, #bfefff), var(--berg) 26%, color-mix(in srgb, var(--berg) 70%, #000) 100%); }
+/* LOGIC CITY — iceberg city of crystal towers */
+.viewport.theme-logic .px-mid {
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 300' preserveAspectRatio='none'><path d='M0 300V210H40V150L58 120L76 150V210H110V180L140 160L170 180V120H190L200 70L210 120H230V210H280L310 190L350 200V140L380 100L410 140V200H460V160H490V90L505 60L520 90V160H550V215H600L640 185L700 200L720 170V110L745 80L770 110V170H800V230H850V170L875 150L900 170V120H920V60L935 30L950 60V120H970V210H1010L1050 190L1090 205V150H1120V100L1140 75L1160 100V150H1190V200H1240V170L1270 140L1300 170V210H1400V300Z'/></svg>") 0 100% / 1400px 100% repeat-x;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 300' preserveAspectRatio='none'><path d='M0 300V210H40V150L58 120L76 150V210H110V180L140 160L170 180V120H190L200 70L210 120H230V210H280L310 190L350 200V140L380 100L410 140V200H460V160H490V90L505 60L520 90V160H550V215H600L640 185L700 200L720 170V110L745 80L770 110V170H800V230H850V170L875 150L900 170V120H920V60L935 30L950 60V120H970V210H1010L1050 190L1090 205V150H1120V100L1140 75L1160 100V150H1190V200H1240V170L1270 140L1300 170V210H1400V300Z'/></svg>") 0 100% / 1400px 100% repeat-x; }
+/* BUG LAB — research station inside an ice cave (stalactites + domes) */
+.viewport.theme-buglab .px-mid { top: 0; bottom: 0; height: auto;
+  background: radial-gradient(circle, var(--lights) 0 1.4px, transparent 2px) 0 0 / 35px 34px, linear-gradient(180deg, color-mix(in srgb, var(--berg) 60%, #bfefff) 0%, var(--berg) 14%, color-mix(in srgb, var(--berg) 80%, #000) 50%, var(--berg) 86%, color-mix(in srgb, var(--berg) 60%, #34f5a2) 100%);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 900' preserveAspectRatio='none'><path d='M0 0H1400V60L1370 140L1340 70L1300 180L1260 80L1220 120L1180 60L1130 210L1090 70L1050 110L1000 60L960 160L920 70L880 100L830 60L790 190L750 70L700 120L660 60L620 150L580 70L540 100L500 60L460 200L420 70L380 120L340 60L300 160L260 80L220 110L180 60L140 180L100 70L60 120L20 60L0 60Z M0 900V700H60V640H140V600H150V560H160V600H200V660H260Q300 600 380 660H420V700H520V620H560V540L580 520L600 540V620H640V700H760Q825 640 890 700H980V630H1040V580H1100V630H1160V700H1260L1300 660L1340 700H1400V900Z'/></svg>") 0 0 / 1400px 100% repeat-x;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 900' preserveAspectRatio='none'><path d='M0 0H1400V60L1370 140L1340 70L1300 180L1260 80L1220 120L1180 60L1130 210L1090 70L1050 110L1000 60L960 160L920 70L880 100L830 60L790 190L750 70L700 120L660 60L620 150L580 70L540 100L500 60L460 200L420 70L380 120L340 60L300 160L260 80L220 110L180 60L140 180L100 70L60 120L20 60L0 60Z M0 900V700H60V640H140V600H150V560H160V600H200V660H260Q300 600 380 660H420V700H520V620H560V540L580 520L600 540V620H640V700H760Q825 640 890 700H980V630H1040V580H1100V630H1160V700H1260L1300 660L1340 700H1400V900Z'/></svg>") 0 0 / 1400px 100% repeat-x; }
+.viewport.theme-buglab .px-sky { opacity: .35; }
+/* CYBER WAR — shattered bergs in a blizzard */
+.viewport.theme-cyber .px-mid {
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 300' preserveAspectRatio='none'><path d='M0 300V200L60 120L90 160L130 60L170 150L210 110L260 190L320 170L360 80L380 130L430 30L470 140L520 120L560 200L620 180L660 100L700 150L740 50L790 160L840 130L880 190L940 170L980 90L1020 140L1060 40L1110 150L1160 120L1210 190L1260 170L1300 110L1340 150L1400 200V300Z'/></svg>") 0 100% / 1400px 100% repeat-x;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 300' preserveAspectRatio='none'><path d='M0 300V200L60 120L90 160L130 60L170 150L210 110L260 190L320 170L360 80L380 130L430 30L470 140L520 120L560 200L620 180L660 100L700 150L740 50L790 160L840 130L880 190L940 170L980 90L1020 140L1060 40L1110 150L1160 120L1210 190L1260 170L1300 110L1340 150L1400 200V300Z'/></svg>") 0 100% / 1400px 100% repeat-x; }
+.viewport.theme-cyber .px-far { opacity: .55; }
+/* AI CONTROL — CORE's frozen palace */
+.viewport.theme-ai .px-mid {
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'><path d='M0 300V230H80V200H120V150L135 110L150 150V200H200V230H300V180Q340 130 380 180V230H460V140H480V90L500 20L520 90V140H540V230H600V170H640V110L660 60L680 110V170H720V120L745 40L770 120V170H810V110L830 60L850 110V170H890V230H950V140H970V90L990 20L1010 90V140H1030V230H1110V180Q1150 130 1190 180V230H1290V200H1340V150L1355 110L1370 150V200H1420V230H1600V300Z'/></svg>") 0 100% / 1400px 100% repeat-x;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'><path d='M0 300V230H80V200H120V150L135 110L150 150V200H200V230H300V180Q340 130 380 180V230H460V140H480V90L500 20L520 90V140H540V230H600V170H640V110L660 60L680 110V170H720V120L745 40L770 120V170H810V110L830 60L850 110V170H890V230H950V140H970V90L990 20L1010 90V140H1030V230H1110V180Q1150 130 1190 180V230H1290V200H1340V150L1355 110L1370 150V200H1420V230H1600V300Z'/></svg>") 0 100% / 1400px 100% repeat-x; }
+
+/* dark sea with drifting icebergs (tile 1200) */
+.px-sea { width: calc(100% + 1200px); top: auto; height: 17%; bottom: 0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, rgba(191,239,255,.07) 9px 10px),
+    linear-gradient(180deg, var(--sea-1), var(--sea-2)); }
+.px-sea::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px;
+  background: linear-gradient(180deg, #e6f8ff, color-mix(in srgb, var(--glacier) 50%, #bfefff));
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'><path d='M0 120V118H40L60 70L90 62L120 80L150 118H260L290 84L310 50L340 40L360 58L390 90L420 118H560L600 88L630 64L670 58L700 76L720 118H880L910 80L930 46L960 30L990 52L1010 82L1040 118H1200V120Z'/></svg>") 0 100% / 1200px 100% repeat-x;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'><path d='M0 120V118H40L60 70L90 62L120 80L150 118H260L290 84L310 50L340 40L360 58L390 90L420 118H560L600 88L630 64L670 58L700 76L720 118H880L910 80L930 46L960 30L990 52L1010 82L1040 118H1200V120Z'/></svg>") 0 100% / 1200px 100% repeat-x; opacity: .55; }
+.viewport.theme-buglab .px-sea::before { opacity: .2; }
+
+/* falling snow: tile 240, loops by exact tile multiples (seamless) */
+.px-snow { width: calc(100% + 240px); }
+.snow { position: absolute; left: 0; right: 0; top: -480px; bottom: 0; pointer-events: none; will-change: transform;
+  background-image:
+    radial-gradient(circle at 18px 26px, rgba(255,255,255,.95) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 96px 70px, rgba(255,255,255,.8) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 170px 18px, rgba(230,248,255,.85) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 214px 132px, rgba(255,255,255,.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 60px 180px, rgba(230,248,255,.85) 0 1.5px, transparent 2.1px),
+    radial-gradient(circle at 140px 210px, rgba(255,255,255,.6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 120px 120px, rgba(255,255,255,.5) 0 .9px, transparent 1.4px);
+  background-size: 240px 240px; }
+.snow.s1 { opacity: .55; animation: snowFall 22s linear infinite; }
+.snow.s2 { opacity: .9; background-size: 240px 240px; transform-origin: 0 0; animation: snowFall2 13s linear infinite; }
+@keyframes snowFall  { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-240px, 480px, 0); } }
+@keyframes snowFall2 { from { transform: translate3d(0, 0, 0) scale(1.6); } to { transform: translate3d(-240px, 480px, 0) scale(1.6); } }
+/* foreground flakes (in front of the world, behind particles) */
+.px-front { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; opacity: .4; }
+.px-front .snow { opacity: 1; animation: snowFront 9s linear infinite; }
+@keyframes snowFront { from { transform: translate3d(0, 0, 0) scale(2.2); } to { transform: translate3d(-480px, 960px, 0) scale(2.2); } }
+/* CYBER WAR: blizzard — denser, faster, sideways */
+.viewport.theme-cyber .snow.s1 { animation-duration: 7s; opacity: .8; }
+.viewport.theme-cyber .snow.s2 { animation-duration: 4s; }
+.viewport.theme-cyber .px-front { opacity: .85; }
+.viewport.theme-cyber .px-front .snow { animation: blizzard 2.6s linear infinite; }
+@keyframes blizzard { from { transform: translate3d(0, 0, 0) scale(2.4) skewX(-25deg); } to { transform: translate3d(-960px, 960px, 0) scale(2.4) skewX(-25deg); } }
+.viewport.theme-buglab .px-front { opacity: .15; }
+.viewport.theme-ai .px-front { opacity: .25; }
+
+/* =====================================================================
+   THE DOM WORLD
+   ===================================================================== */
+.level { position: absolute; left: 0; top: 0; overflow: visible; font-family: var(--font-mono); color: var(--g-ink); }
+.level * { box-sizing: border-box; }
+.level > * { position: absolute; margin: 0; }
+
+/* ---------- div: ice blocks (snow top, icicles, neon edge) ----------
+   The hitbox is the element's own box. The snow cap sits inside its top
+   edge; icicles hang below as pure decoration (nothing stands there). */
+.plat {
+  background:
+    var(--surface, linear-gradient(transparent, transparent)),
+    linear-gradient(100deg, transparent 0 22%, rgba(191,239,255,.13) 22% 25%, transparent 25% 61%, rgba(191,239,255,.08) 61% 62.5%, transparent 62.5%),
+    linear-gradient(180deg, var(--ice-1) 0%, var(--ice-2) 62%, var(--ice-3) 100%);
+  border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent); border-top: 0; border-radius: 2px 2px 4px 4px;
+  box-shadow: 0 6px 18px -8px var(--c1), inset 0 -2px 0 color-mix(in srgb, var(--c1) 60%, transparent), inset 0 0 14px rgba(191,239,255,.1);
+  font-size: 10px; color: color-mix(in srgb, var(--ice) 75%, var(--c1)); letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 0 6px color-mix(in srgb, var(--c1) 60%, transparent);
+  display: flex; align-items: flex-start; justify-content: center; padding-top: 9px; white-space: nowrap;
+  overflow: clip; overflow-clip-margin: 18px;
+}
+.plat::before { /* snow cap with neon underline (drop-shadow follows the bumps) */
+  content: ""; position: absolute; left: -3px; right: -3px; top: -3px; height: 11px; pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 0, var(--snow) 0 5px, transparent 5.6px) 0 3px / 13px 8px repeat-x,
+    linear-gradient(180deg, #fff 0 1px, var(--snow) 1px 5px, transparent 5px),
+    linear-gradient(180deg, transparent 0 9px, color-mix(in srgb, var(--c1) 75%, transparent) 9px 10.5px, transparent 10.5px) 3px 0 / calc(100% - 6px) 100% no-repeat;
+  border-radius: 6px 6px 0 0;
+}
+.plat::after { /* icicles: two staggered rows of conic wedges */
+  content: ""; position: absolute; left: 8px; right: 8px; top: 100%; height: 15px; pointer-events: none;
+  background:
+    conic-gradient(from -17deg at 50% 100%, rgba(214,246,255,.85) 0 34deg, transparent 34deg) 0 0 / 17px 15px repeat-x,
+    conic-gradient(from -22deg at 50% 100%, rgba(191,239,255,.7) 0 44deg, transparent 44deg) 8px 0 / 23px 9px repeat-x;
+  -webkit-mask-image: linear-gradient(#000 30%, rgba(0,0,0,.25)); mask-image: linear-gradient(#000 30%, rgba(0,0,0,.25));
+}
+.plat.ground { border: 0; border-radius: 0; box-shadow: inset 0 3px 0 rgba(191,239,255,.25);
+  background:
+    var(--surface, linear-gradient(transparent, transparent)),
+    repeating-linear-gradient(180deg, transparent 0 17px, rgba(191,239,255,.06) 17px 18px),
+    linear-gradient(118deg, transparent 0 46%, rgba(191,239,255,.09) 46% 46.6%, transparent 46.6%) 0 0 / 230px 100%,
+    linear-gradient(62deg, transparent 0 70%, rgba(62,230,255,.07) 70% 70.6%, transparent 70.6%) 90px 0 / 310px 100%,
+    linear-gradient(180deg, var(--ice-1) 0%, var(--ice-2) 22%, var(--ice-3) 70%, #030713 100%); }
+.plat.ground::before { top: -5px; height: 15px; left: 0; right: 0; border-radius: 0;
+  background:
+    radial-gradient(ellipse 50% 100% at 50% 0, var(--snow) 0 70%, transparent 74%) 0 5px / 34px 9px repeat-x,
+    radial-gradient(ellipse 50% 100% at 50% 0, var(--snow) 0 70%, transparent 74%) 17px 5px / 52px 11px repeat-x,
+    linear-gradient(180deg, #fff 0 1px, var(--snow) 1px 6px, transparent 6px); }
+.plat.ground::after, .plat.wall::after, .plat.moving::after, .plat.broken::after, .plat.shiftable::after { background: none; }
+.plat.wall { border-top: 0; border-left: 1px solid color-mix(in srgb, var(--c2) 70%, transparent); border-right: 1px solid color-mix(in srgb, var(--c2) 70%, transparent);
+  background: repeating-linear-gradient(180deg, transparent 0 60px, rgba(191,239,255,.12) 60px 61px), linear-gradient(90deg, var(--ice-2), var(--ice-1) 45%, var(--ice-3)); box-shadow: 0 0 20px -6px var(--c2); }
+/* moving: a floating ice floe (violet edge + direction mark) */
+.plat.moving { border-color: color-mix(in srgb, var(--c3) 70%, transparent); box-shadow: 0 6px 22px -6px var(--c3), inset 0 -2px 0 var(--c3); }
+.plat.moving::after { content: "⟷"; position: absolute; left: auto; right: 6px; top: 7px; height: auto; color: var(--c3); font-size: 11px; -webkit-mask-image: none; mask-image: none; }
+.plat.moving.vertical::after { content: "⇕"; }
+/* frozen ruins of the "perfect" website (real cloned elements) */
+.plat.cloned { white-space: normal; text-transform: none; align-items: center; padding: 8px 10px 4px; border-radius: 3px 3px 10px 10px;
+  background: linear-gradient(180deg, rgba(191,239,255,.22), rgba(62,140,220,.18) 50%, color-mix(in srgb, var(--ice-3) 85%, transparent));
+  border: 1px solid rgba(191,239,255,.45); border-top: 0; }
+.plat.cloned .stat-value { font-size: 18px; font-weight: 800; color: #fff; margin-right: 8px; }
+.plat.cloned .stat-label { font-size: 9px; letter-spacing: .08em; color: var(--ice); }
+.plat.header-ruin { justify-content: space-between; align-items: center; padding: 6px 14px 0; font-family: var(--font-game); text-transform: none; }
+.plat.header-ruin .site-nav { display: flex; gap: 14px; list-style: none; padding: 0; margin: 0; }
+.plat.header-ruin .site-nav a { color: var(--ice); opacity: .75; font-size: 10px; text-decoration: none; pointer-events: none; }
+.plat.header-ruin .site-logo { color: #fff; font-size: 12px; text-decoration: none; display: flex; gap: 6px; align-items: center; pointer-events: none; }
+.plat.header-ruin .logo-orb { width: 12px; height: 12px; border-radius: 50%; background: var(--c1); box-shadow: 0 0 10px var(--c1); }
+.plat.header-ruin .btn, .plat.header-ruin .site-nav li:nth-child(n+3) { display: none; }
+.tilt-l { transform: rotate(-3deg); } .tilt-r { transform: rotate(2.5deg); }
+
+/* broken platforms: a ghost outline of ice until the code is fixed */
+.plat.broken { opacity: .35; background: rgba(191,239,255,.04); box-shadow: none; border: 1px dashed color-mix(in srgb, var(--c1) 80%, transparent); }
+.plat.broken::before { display: none; }
+.plat.broken.restored { opacity: 1; border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent); border-top: 0; animation: restore .6s ease;
+  background: linear-gradient(180deg, var(--ice-1) 0%, var(--ice-2) 62%, var(--ice-3) 100%); box-shadow: 0 6px 18px -8px var(--c1), inset 0 -2px 0 color-mix(in srgb, var(--c1) 60%, transparent); }
+.plat.broken.restored::before { display: block; }
+@keyframes restore { 0% { filter: brightness(3); transform: scaleX(.6); } 100% { filter: none; transform: none; } }
+
+/* bridge: an ice bridge that freezes into place when activated */
+.bridge { height: 18px; border: 1px dashed color-mix(in srgb, var(--c1) 70%, transparent); background: rgba(191,239,255,.03); display: flex; gap: 4px; align-items: center; justify-content: center; font-size: 10px; color: var(--c1); border-radius: 3px; }
+.bridge.active { border: 1px solid color-mix(in srgb, var(--c1) 60%, transparent); color: #04122a; font-weight: 700; text-shadow: 0 1px 0 rgba(255,255,255,.5); animation: restore .5s;
+  background: linear-gradient(180deg, #fff 0 3px, transparent 3px), repeating-linear-gradient(90deg, #cdf3ff 0 26px, #8fd2f2 26px 28px, transparent 28px 31px), #2a6db5;
+  box-shadow: 0 0 22px -2px var(--c1), inset 0 -2px 0 var(--c1); }
+
+/* DOM SHIFT targets (label lives on ::after so the snow cap stays) */
+.shiftable { outline: 2px dashed rgba(62,230,255,.6); outline-offset: 3px; }
+.shiftable::after, .plat.shiftable::after { content: "E ⇄"; position: absolute; top: -24px; left: 50%; right: auto; height: auto; transform: translateX(-50%); font: 700 10px var(--font-mono); color: var(--cyan); opacity: .55; white-space: nowrap; -webkit-mask-image: none; mask-image: none; }
+.shiftable.shift-ready { outline: 2px solid var(--cyan); box-shadow: 0 0 26px rgba(62,230,255,.75), inset 0 0 18px rgba(62,230,255,.35); cursor: pointer; }
+.shiftable.shift-ready::after { opacity: 1; animation: blink .8s steps(2) infinite; }
+.shiftable.shifting { box-shadow: 0 0 50px var(--cyan), inset 0 0 30px var(--cyan); filter: brightness(1.4); }
+
+/* ---------- ul/li: ladders carved from ice ---------- */
+ul.ladder {
+  list-style: none; padding: 0 5px; width: 46px; border: 0;
+  background:
+    linear-gradient(90deg, #e6f8ff 0 2px, #6fb6e4 2px 6px, transparent 6px calc(100% - 6px), #6fb6e4 calc(100% - 6px) calc(100% - 2px), #e6f8ff calc(100% - 2px)),
+    linear-gradient(90deg, transparent 6px, rgba(62,230,255,.07) 6px calc(100% - 6px), transparent 0);
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c2) 70%, transparent));
+}
+ul.ladder li { height: 8px; border-radius: 2px; font-size: 0;
+  background: linear-gradient(180deg, #fff 0 2px, #bfefff 2px 4px, #4f93c8 100%);
+  box-shadow: 0 2px 0 rgba(3,8,20,.45), 0 0 8px -2px var(--c1); }
+ul.ladder.shiftable { outline-offset: 4px; }
+
+/* ---------- p: cracked ice walls (HTML SMASH) ---------- */
+p.breakable {
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='130' viewBox='0 0 60 130'><path d='M0 22L18 36L12 54L31 62L26 86L44 98L60 94M18 36L40 28L60 38M31 62L53 66M26 86L8 102L15 130M44 98L50 118' stroke='white' stroke-opacity='.6' stroke-width='1.3' fill='none'/><path d='M12 54L2 70M40 28L46 12' stroke='white' stroke-opacity='.3' stroke-width='1' fill='none'/></svg>") 0 0 / 60px 130px,
+    linear-gradient(90deg, rgba(214,246,255,.34), rgba(120,190,240,.16) 46%, rgba(214,246,255,.3)),
+    color-mix(in srgb, var(--ice-2) 70%, #0b2350);
+  border: 1px solid rgba(214,246,255,.75); border-radius: 3px;
+  color: rgba(191,239,255,.38); font-size: 11px; line-height: 14px; padding: 6px 4px;
+  overflow: hidden; word-break: break-all; text-align: center; letter-spacing: .05em;
+  box-shadow: inset 0 0 22px rgba(191,239,255,.35), 0 0 16px -4px rgba(255,61,110,.7), inset 0 0 0 1px rgba(255,61,110,.35);
+}
+p.breakable::after { content: "J"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font: 800 11px var(--font-mono); color: #04122a; background: var(--ice); padding: 1px 6px; border-radius: 3px; box-shadow: 0 0 10px var(--danger); }
+p.breakable.cracked { animation: shake .1s linear 3; filter: brightness(1.6); }
+p.breakable.smashed { visibility: hidden; }
+/* each real letter flies away inside an ice shard */
+.debris { position: absolute; font: 800 10px var(--font-mono); color: #0b2350; pointer-events: none; padding: 3px 5px;
+  background: linear-gradient(135deg, rgba(240,252,255,.95), rgba(120,195,240,.6)); clip-path: polygon(50% 0, 100% 38%, 72% 100%, 0 70%);
+  transition: transform .9s cubic-bezier(.2,.6,.4,1), opacity .9s; }
+
+/* ---------- article: ice gates ---------- */
+article.door {
+  background:
+    linear-gradient(90deg, rgba(214,246,255,.28), rgba(62,140,220,.12) 38%, rgba(214,246,255,.08) 62%, rgba(214,246,255,.24)),
+    repeating-linear-gradient(180deg, transparent 0 56px, rgba(214,246,255,.22) 56px 57px),
+    color-mix(in srgb, var(--ice-3) 80%, #000);
+  border: 1px solid rgba(214,246,255,.6); border-left: 2px solid var(--c2); border-right: 2px solid var(--c2); border-radius: 4px 4px 0 0;
+  box-shadow: 0 0 26px -6px var(--c2), inset 0 0 24px rgba(191,239,255,.18);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  font-size: 10px; color: var(--ice); letter-spacing: .14em; text-align: center;
+  transition: transform .9s cubic-bezier(.7,0,.2,1), opacity .9s;
+}
+article.door .lock { font-size: 24px; color: var(--c1); text-shadow: 0 0 10px var(--c1), 0 0 2px #fff; }
+article.door h4 { margin: 0; font-size: 10px; writing-mode: vertical-rl; letter-spacing: .3em; color: color-mix(in srgb, var(--c1) 60%, #fff); }
+article.door.open { transform: translateY(-110%) scaleY(.2); opacity: 0; }
+
+/* ---------- button: switches as glowing frozen crystals ---------- */
+button.switch {
+  width: 64px; height: 40px; border: 0; background: none; padding: 0 0 4px; cursor: pointer;
+  color: #04122a; font: 900 12px var(--font-mono); letter-spacing: .1em; text-shadow: 0 1px 0 rgba(255,255,255,.6);
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--c1) 70%, transparent)); transition: transform .12s, filter .2s;
+  isolation: isolate;
+}
+button.switch::before { content: ""; position: absolute; inset: 0 4px 5px; z-index: -1;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 42%, calc(100% - 10px) 100%, 10px 100%, 0 42%);
+  background:
+    linear-gradient(90deg, transparent 49%, rgba(255,255,255,.55) 50%, transparent 51%),
+    linear-gradient(160deg, transparent 0 38%, rgba(255,255,255,.35) 38% 40%, transparent 40%),
+    linear-gradient(180deg, rgba(240,252,255,.95), color-mix(in srgb, var(--c1) 45%, #8fd2f2) 55%, color-mix(in srgb, var(--c1) 40%, #1a3d70)); }
+button.switch::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; z-index: -2; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #fff, var(--snow, #eefaff) 55%, rgba(191,239,255,.3) 75%, transparent 76%); }
+button.switch:hover { filter: drop-shadow(0 0 12px var(--c1)) brightness(1.1); }
+button.switch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+button.switch.on { transform: translateY(2px); filter: drop-shadow(0 0 16px var(--c1)) drop-shadow(0 0 4px #fff); }
+button.switch.on::before { background: linear-gradient(90deg, transparent 49%, rgba(255,255,255,.8) 50%, transparent 51%), radial-gradient(ellipse at 50% 45%, #fff 0 20%, var(--c1) 70%); }
+button.switch.cta-clone { width: auto; padding: 0 12px 5px; font-family: var(--font-game); text-transform: none; letter-spacing: 0; font-size: 11px; font-weight: 800; white-space: nowrap; }
+button.switch.cta-clone.on { transform: none; }
+button.switch.trap.on { filter: drop-shadow(0 0 16px var(--danger)); color: #fff; text-shadow: none; }
+button.switch.trap.on::before { background: radial-gradient(ellipse at 50% 45%, #ffd0dc 0 15%, var(--danger) 75%); }
+
+/* ---------- a: portals as swirling ice vortexes ---------- */
+a.portal {
+  width: 70px; height: 100px; display: flex; align-items: center; justify-content: center; text-decoration: none;
+  border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c1) 55%, #fff);
+  background: radial-gradient(ellipse at 50% 50%, #fff 0 5%, color-mix(in srgb, var(--c1) 75%, transparent) 18%, rgba(11,35,80,.92) 58%, rgba(5,11,31,.96) 72%);
+  box-shadow: 0 0 26px var(--c1), inset 0 0 16px rgba(214,246,255,.6);
+  animation: portalPulse 2.4s ease-in-out infinite;
+}
+a.portal::before { content: ""; position: absolute; width: 58px; height: 58px; left: 4px; top: 19px; border-radius: 50%;
+  background: conic-gradient(transparent 0 8%, rgba(214,246,255,.9) 14%, transparent 22% 33%, color-mix(in srgb, var(--c1) 90%, #fff) 40%, transparent 48% 58%, rgba(255,255,255,.75) 64%, transparent 72% 83%, var(--c1) 90%, transparent 97%);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 22%, #000 42%, #000 92%, transparent 100%); mask-image: radial-gradient(closest-side, transparent 22%, #000 42%, #000 92%, transparent 100%);
+  animation: vortex 1.8s linear infinite; }
+a.portal::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(214,246,255,.5); animation: spin 9s linear infinite reverse; }
+@keyframes vortex { from { transform: scaleY(1.5) rotate(0deg); } to { transform: scaleY(1.5) rotate(-360deg); } }
+a.portal .url { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 10px var(--font-mono); color: #fff; background: rgba(5,11,31,.82); padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--c1) 70%, transparent); border-radius: 4px; letter-spacing: 0; z-index: 1; }
+a.portal .lock-ico { font-size: 11px; margin-right: 4px; }
+a.portal:focus-visible { outline: 2px solid #fff; }
+a.portal.locked { filter: grayscale(1) brightness(.5); animation: none; }
+a.portal.locked::before { animation: none; }
+@keyframes portalPulse { 50% { transform: scale(1.05); box-shadow: 0 0 44px var(--c1), inset 0 0 26px rgba(214,246,255,.8); } }
+
+/* level exit: a high-tech igloo (same 90×120 box as before) */
+a.portal.exit { --exit-c: #34f5a2; width: 90px; height: 120px; border: 0; border-radius: 0; box-shadow: none; animation: none; align-items: flex-end;
+  background:
+    radial-gradient(circle at 66px 6px, #fff 0 2px, var(--exit-c) 3px, transparent 6px) no-repeat,
+    linear-gradient(var(--exit-c), var(--exit-c)) 65px 6px / 2px 28px no-repeat; }
+a.portal.exit::before { /* dome built from ice blocks */
+  width: auto; height: auto; left: 0; right: 0; top: 30px; bottom: 0; border-radius: 45px 45px 3px 3px / 52px 52px 3px 3px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 17px, rgba(60,130,190,.55) 17px 18px),
+    repeating-linear-gradient(90deg, transparent 0 21px, rgba(60,130,190,.4) 21px 22px),
+    radial-gradient(ellipse at 34% 22%, #fff 0 8%, transparent 30%),
+    linear-gradient(180deg, #f2fcff, #bfe8fa 55%, #7fb9dc);
+  border: 1px solid rgba(255,255,255,.8); box-shadow: 0 0 26px -6px var(--exit-c), inset 0 -6px 12px rgba(11,35,80,.35), 0 0 0 2px color-mix(in srgb, var(--exit-c) 45%, transparent);
+  -webkit-mask-image: none; mask-image: none; animation: none; transform: none; }
+a.portal.exit::after { /* glowing doorway */
+  inset: auto; left: 50%; bottom: 0; width: 34px; height: 44px; margin-left: -17px; border: 0; border-radius: 17px 17px 0 0;
+  background: radial-gradient(ellipse at 50% 100%, #fff 0 18%, var(--exit-c) 55%, color-mix(in srgb, var(--exit-c) 40%, #04122a) 100%);
+  box-shadow: 0 0 22px var(--exit-c), inset 0 0 0 2px rgba(4,18,42,.6); animation: doorGlow 1.8s ease-in-out infinite; }
+@keyframes doorGlow { 50% { box-shadow: 0 0 34px var(--exit-c), inset 0 0 0 2px rgba(4,18,42,.6); filter: brightness(1.2); } }
+a.portal.exit .url { border-color: var(--exit-c); color: var(--exit-c); }
+a.portal.exit.locked { --exit-c: #ff3d6e; filter: saturate(.55) brightness(.8); }
+a.portal.exit.locked::after { animation: none; background: repeating-linear-gradient(90deg, rgba(255,61,110,.85) 0 2px, transparent 2px 7px), #0a0f22; box-shadow: 0 0 10px var(--danger), inset 0 0 0 2px rgba(4,18,42,.6); }
+
+/* ---------- span: glowing digital fish + data cores ---------- */
+span.fish { width: 26px; height: 18px; animation: bob 1.6s ease-in-out infinite; filter: drop-shadow(0 0 5px rgba(255,179,71,.85)); }
+span.fish svg { width: 100%; height: 100%; display: block; }
+span.fish.got, span.datacore.got { animation: collect .4s ease-out forwards; }
+span.datacore { width: 30px; height: 30px; animation: bob 1.4s ease-in-out infinite; }
+span.datacore::before { content: ""; position: absolute; inset: 4px; transform: rotate(45deg); border: 1px solid rgba(240,252,255,.9); border-radius: 3px;
+  background: radial-gradient(circle, #fff3d6 0 14%, var(--fish) 40%, #b35a0c 75%), #ffb347; box-shadow: 0 0 22px var(--fish), inset 0 0 6px #fff; animation: spinD 3s linear infinite; }
+span.datacore::after { content: "DATA CORE"; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font: 700 8px var(--font-mono); color: var(--fish); white-space: nowrap; letter-spacing: .1em; }
+@keyframes spinD { to { transform: rotate(405deg); } }
+@keyframes bob { 50% { translate: 0 -6px; } }
+@keyframes collect { to { transform: translateY(-40px) scale(1.8); opacity: 0; } }
+
+/* ---------- form: frozen holographic terminals ---------- */
+form.terminal { width: 110px; height: 112px; display: flex; flex-direction: column; align-items: center; cursor: default; }
+form.terminal .term-screen {
+  width: 100%; height: 72px; border: 1px solid color-mix(in srgb, var(--c1) 75%, #fff); border-radius: 7px 7px 3px 3px;
+  background:
+    radial-gradient(circle at 0 0, rgba(255,255,255,.55) 0 7px, transparent 16px),
+    radial-gradient(circle at 100% 0, rgba(255,255,255,.45) 0 6px, transparent 14px),
+    radial-gradient(circle at 100% 100%, rgba(255,255,255,.35) 0 4px, transparent 12px),
+    linear-gradient(180deg, color-mix(in srgb, var(--c1) 22%, transparent), rgba(5,11,31,.88) 70%);
+  box-shadow: 0 0 22px -4px var(--c1), inset 0 0 18px color-mix(in srgb, var(--c1) 30%, transparent);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; letter-spacing: .14em; color: var(--c1); position: relative; overflow: hidden;
+}
+form.terminal .term-screen::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(214,246,255,.07) 0 1px, transparent 1px 3px); animation: holoScan 3s linear infinite; }
+@keyframes holoScan { from { transform: translateY(-3px); } to { transform: translateY(0); } }
+form.terminal .term-cat { font-weight: 800; text-shadow: 0 0 8px var(--c1); }
+form.terminal .term-status { color: var(--fish); animation: blink 1.2s steps(2) infinite; }
+form.terminal .term-base { width: 58px; height: 40px; position: relative;
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c1) 50%, #fff) 0 2px, transparent 2px), linear-gradient(90deg, #6fb6e4, #e6f8ff 45%, #9fd6f2 55%, #3d7fb8); }
+form.terminal .term-base::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--snow, #eefaff); }
+form.terminal.solved .term-status { color: var(--g-green); animation: none; }
+form.terminal.solved .term-screen { border-color: var(--g-green); box-shadow: 0 0 22px -4px var(--g-green), inset 0 0 18px rgba(52,245,162,.3); }
+form.terminal.near .term-screen { box-shadow: 0 0 40px var(--c1), inset 0 0 22px var(--c1); }
+.terminal-ghost { width: 110px; height: 112px; border: 2px dashed var(--c1); opacity: .4; border-radius: 7px; }
+
+/* ---------- input: ice lifts driven by a real range input ---------- */
+.elevator { border-color: color-mix(in srgb, var(--c3) 70%, transparent); display: flex; align-items: center; justify-content: center; padding: 6px 10px 0; box-shadow: 0 6px 22px -6px var(--c3), inset 0 -2px 0 var(--c3); }
+.elevator input[type="range"] { width: 100%; accent-color: var(--c3); cursor: pointer; margin-top: 4px; }
+.elevator input[type="range"]:disabled { opacity: .45; cursor: not-allowed; }
+.elevator .elev-label { position: absolute; top: -20px; left: 0; right: 0; text-align: center; font-size: 9px; color: var(--c3); letter-spacing: .14em; text-shadow: 0 0 6px var(--c3); }
+
+/* ---------- hazards: red ice spikes, freezing water, lasers ---------- */
+.hazard {
+  background:
+    conic-gradient(from 155deg at 50% 0, #ffd0dc 0 4deg, rgba(255,61,110,.95) 4deg 50deg, transparent 50deg) 0 0 / 16px 100% repeat-x;
+  color: #ff9db3; font-size: 9px; letter-spacing: .1em; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+  filter: drop-shadow(0 0 6px var(--danger));
+}
+.hazard.pit { /* freezing black water below a row of ice spikes */
+  background:
+    conic-gradient(from 158deg at 50% 0, rgba(255,210,222,.95) 0 3deg, rgba(255,61,110,.9) 3deg 44deg, transparent 44deg) 0 0 / 14px 62% repeat-x,
+    repeating-linear-gradient(180deg, transparent 0 5px, rgba(255,61,110,.18) 5px 6px),
+    linear-gradient(180deg, rgba(255,61,110,.15), #0a0412 80%); }
+.hazard.pillar { /* a red ice crystal column */
+  background: linear-gradient(90deg, rgba(255,61,110,.35), rgba(255,170,190,.9) 42%, rgba(255,61,110,.55) 58%, rgba(120,10,40,.8)),
+    repeating-linear-gradient(160deg, transparent 0 22px, rgba(255,255,255,.3) 22px 23px);
+  border: 1px solid #ffd0dc; border-radius: 12px 12px 2px 2px; }
+.firewall { /* red ice firewall: GLITCH DASH passes through */
+  width: 60px; border: 1px solid #ffb3c6; border-radius: 4px;
+  background:
+    repeating-linear-gradient(160deg, transparent 0 14px, rgba(255,255,255,.35) 14px 15px),
+    repeating-linear-gradient(0deg, rgba(255,61,110,.85) 0 3px, rgba(255,140,170,.3) 3px 8px),
+    linear-gradient(90deg, #5a0b26, #c8164a 50%, #5a0b26);
+  background-size: 100% 100%, 100% 16px, 100% 100%; animation: fire .5s linear infinite;
+  box-shadow: 0 0 40px rgba(255,61,110,.65), inset 0 0 18px rgba(255,214,224,.45); display: flex; align-items: center; justify-content: center;
+}
+.firewall span { writing-mode: vertical-rl; font: 800 11px var(--font-mono); letter-spacing: .4em; color: #fff; text-shadow: 0 0 8px var(--danger); }
+.firewall::before { content: ""; position: absolute; left: -2px; right: -2px; top: -4px; height: 9px; border-radius: 4px; background: var(--snow, #f3f6ff); box-shadow: 0 1px 0 var(--danger); }
+.firewall::after { content: "⇧ DASH"; position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font: 700 10px var(--font-mono); color: #ffc0cf; white-space: nowrap; }
+@keyframes fire { to { background-position: 0 0, 0 -16px, 0 0; } }
+.laser { width: 10px; background: linear-gradient(90deg, transparent, var(--danger) 30%, #fff 50%, var(--danger) 70%, transparent); box-shadow: 0 0 22px var(--danger); transition: opacity .12s; }
+.laser.off { opacity: .1; box-shadow: none; }
+.laser.warn { opacity: .5; animation: blink .1s steps(2) infinite; }
+.laser-emitter { width: 30px; height: 14px; border-radius: 3px 3px 7px 7px; background: linear-gradient(180deg, #e6f8ff, #7fb9dc); border: 1px solid var(--danger); box-shadow: 0 4px 12px -2px var(--danger); }
+
+/* ---------- header: frosted zone signs · footer: secret paths · aside: ice beacons ---------- */
+header.zone-sign {
+  padding: 12px 14px 10px; color: #fff; border-radius: 8px; font-size: 12px; line-height: 1.5; max-width: 300px; letter-spacing: .04em;
+  background: linear-gradient(180deg, rgba(191,239,255,.16), rgba(11,35,80,.72) 40%, rgba(5,11,31,.82));
+  border: 1px solid rgba(191,239,255,.3); border-top: 2px solid color-mix(in srgb, var(--c1) 80%, #fff);
+  box-shadow: 0 12px 30px -14px rgba(0,0,0,.7), 0 0 24px -10px var(--c1), inset 0 1px 0 rgba(255,255,255,.15);
+}
+header.zone-sign::before { content: ""; position: absolute; left: 6px; right: 6px; top: -6px; height: 7px; border-radius: 6px 6px 2px 2px; background: radial-gradient(ellipse 50% 100% at 50% 100%, var(--snow, #eefaff) 0 70%, transparent 74%) 0 0 / 30px 7px repeat-x; }
+header.zone-sign h2 { margin: 0 0 4px; font-size: 12px; color: var(--c1); letter-spacing: .2em; text-shadow: 0 0 10px color-mix(in srgb, var(--c1) 60%, transparent); }
+header.zone-sign p { margin: 0; color: #c4dcf5; font-size: 11px; }
+header.zone-sign kbd { display: inline-block; border: 1px solid rgba(191,239,255,.6); border-bottom-width: 3px; padding: 0 5px; border-radius: 4px; color: #fff; font: 700 11px var(--font-mono); background: rgba(11,35,80,.8); }
+header.zone-sign.big { font-size: 15px; max-width: 420px; }
+header.zone-sign.big h2 { font-size: 18px; }
+header.zone-sign.core { border-top-color: var(--danger); box-shadow: 0 0 24px -6px var(--danger); }
+header.zone-sign.core h2 { color: var(--danger); }
+
+footer.secret { background: transparent; border-top: 2px dashed rgba(255,179,71,.2); color: rgba(255,179,71,.2); font-size: 9px; letter-spacing: .3em; text-align: center; padding-top: 4px; transition: all .6s; }
+footer.secret.found { border-top: 2px solid var(--fish); color: var(--fish); box-shadow: 0 -4px 20px -6px var(--fish); background: linear-gradient(180deg, rgba(255,179,71,.15), transparent); }
+
+aside.checkpoint { width: 26px; height: 90px; display: flex; flex-direction: column; align-items: center; }
+aside.checkpoint::before { content: ""; width: 4px; flex: 1; margin-top: 18px; border-radius: 2px; background: linear-gradient(#d6f4ff, #4f7fa8); }
+aside.checkpoint::after { content: ""; position: absolute; top: 0; left: 4px; width: 18px; height: 22px; clip-path: polygon(50% 0, 100% 40%, 50% 100%, 0 40%);
+  background: linear-gradient(160deg, #e6f8ff, #4f7fa8); opacity: .7; }
+aside.checkpoint.active::before { background: linear-gradient(var(--c1), var(--c2)); box-shadow: 0 0 12px var(--c1); }
+aside.checkpoint.active::after { opacity: 1; background: linear-gradient(160deg, #fff, var(--c1)); filter: drop-shadow(0 0 8px var(--c1)); animation: beacon 1.6s ease-in-out infinite; }
+@keyframes beacon { 50% { transform: translateY(-3px); } }
+aside.checkpoint span { position: absolute; top: -16px; font-size: 8px; letter-spacing: .14em; color: var(--g-dim); white-space: nowrap; }
+aside.checkpoint.active span { color: var(--c1); }
+
+/* decorative holograms */
+.holo-core { pointer-events: none; opacity: .5; }
+.holo-text { font: 700 12px var(--font-mono); color: color-mix(in srgb, var(--c1) 55%, transparent); letter-spacing: .2em; white-space: pre; pointer-events: none; line-height: 1.6; text-shadow: 0 0 10px color-mix(in srgb, var(--c1) 40%, transparent); }
+.holo-gate { pointer-events: none; font: 800 28px var(--font-mono); color: color-mix(in srgb, var(--c1) 40%, transparent); text-shadow: 0 0 20px var(--c1); }
+
+/* time freeze tint */
+.world.time-frozen .enemy, .world.time-frozen .plat.moving, .world.time-frozen .proj, .world.time-frozen .laser {
+  filter: saturate(.2) brightness(1.3) drop-shadow(0 0 8px #3cf2ff) hue-rotate(180deg);
+}
+.world.time-frozen .enemy * { animation-play-state: paused !important; }
+
+/* =====================================================================
+   CHARACTERS — PING / SHADOW PING (inline SVG, CSS-animated parts)
+   ===================================================================== */
+.actor { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; z-index: 10; }
+.actor .sprite { position: absolute; left: 50%; bottom: 0; width: 64px; height: 74px; margin-left: -32px; transform-origin: 50% 100%; }
+.actor .sprite svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.actor.face-left .flip { transform: scaleX(-1); }
+.actor .flip { width: 100%; height: 100%; transform-origin: 50% 100%; }
+/* PING's design, five evolution forms and all state animations live in css/ping.css */
+
+/* slash arc effect (DOM element) */
+.slash-fx { position: absolute; width: 70px; height: 56px; border-radius: 50%; border-right: 5px solid #3cf2ff; border-top: 2px solid transparent; filter: drop-shadow(0 0 8px #3cf2ff); pointer-events: none; animation: slashFx .18s ease-out forwards; z-index: 11; }
+.slash-fx.left { border-right: 0; border-left: 5px solid #3cf2ff; }
+.slash-fx.red { border-color: #ff2d55; filter: drop-shadow(0 0 8px #ff2d55); }
+@keyframes slashFx { from { opacity: 1; transform: scale(.6) rotate(-30deg); } to { opacity: 0; transform: scale(1.2) rotate(20deg); } }
+.ghost { position: absolute; pointer-events: none; opacity: .5; z-index: 9; animation: ghostFade .3s ease-out forwards; }
+.ghost .sprite { position: absolute; left: 50%; bottom: 0; width: 64px; height: 74px; margin-left: -32px; filter: brightness(2) hue-rotate(20deg) drop-shadow(0 0 6px #3cf2ff); opacity: .6; }
+.ghost.left .flip { transform: scaleX(-1); }
+@keyframes ghostFade { to { opacity: 0; transform: scale(.9); } }
+
+/* ---------- enemies ---------- */
+.enemy { position: absolute; left: 0; top: 0; will-change: transform; z-index: 8; }
+.enemy svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.enemy .e-inner { width: 100%; height: 100%; }
+.enemy.face-left .e-inner { transform: scaleX(-1); }
+.enemy.hit { filter: brightness(3) drop-shadow(0 0 8px #fff); }
+.enemy.dead { animation: enemyDie .4s ease-out forwards; }
+@keyframes enemyDie { to { opacity: 0; transform: scale(1.6) rotate(30deg); } }
+.enemy.null .e-inner { animation: hover 1s ease-in-out infinite; }
+.enemy.bug .e-inner { animation: crawl .3s steps(2) infinite; }
+.enemy.virus .e-inner { animation: spin 3s linear infinite; }
+.enemy.turret .e-inner { }
+@keyframes hover { 50% { transform: translateY(-4px); } }
+@keyframes crawl { 50% { transform: translateY(-1px) scaleY(.94); } }
+.enemy.face-left.bug .e-inner, .enemy.face-left.null .e-inner { animation: none; transform: scaleX(-1); }
+.proj { position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, #fff 0 20%, #ff2d55 45%, transparent 70%); box-shadow: 0 0 14px #ff2d55; pointer-events: none; z-index: 9; will-change: transform; }
+.proj.big { width: 24px; height: 24px; }
+.proj.wave { width: 40px; height: 22px; border-radius: 40% 40% 0 0; background: linear-gradient(0deg, #ff2d55, transparent); }
+.proj.cyan { background: radial-gradient(circle, #fff 0 20%, #9b5cff 45%, transparent 70%); box-shadow: 0 0 14px #9b5cff; }
+/* reduced motion */
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; }
+body.reduce-motion .actor .sprite *, body.reduce-motion .penguin * { animation: none !important; }
+/* ambient CYBER-ICE motion (snow, aurora, vortex spin) stops completely */
+body.reduce-motion .snow, body.reduce-motion .aurora, body.reduce-motion a.portal::before, body.reduce-motion a.portal::after { animation: none !important; }
+body.reduce-motion .px-front { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cine-noise { animation: none; }
+  .snow, .aurora, a.portal::before, a.portal::after, .term-screen::after, .firewall { animation: none !important; }
+  .px-front { display: none; }
+}

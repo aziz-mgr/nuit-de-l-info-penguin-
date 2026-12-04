@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="GLITCH: THE HUMAN.exe — a DOM-based platformer where the website itself becomes the game. Nuit de l'Info project.">
+  <meta name="theme-color" content="#05060f">
+  <title>CORE — The Perfect AI World</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2305060f%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27monospace%27 font-size=%2720%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%233cf2ff%27%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/ping.css">
+  <link rel="stylesheet" href="css/ui.css">
+  <link rel="stylesheet" href="css/worlds.css">
+  <link rel="stylesheet" href="css/evolution.css">
+  <link rel="stylesheet" href="css/polish.css">
+</head>
+<body class="mode-site">
+
+  <!-- =========================================================
+       THE "PERFECT AI WEBSITE"
+       A real, working landing page. During the opening cinematic
+       these exact elements glitch, break and collapse. Some of them
+       are later cloned into LOGIC CITY as platforms and switches.
+       ========================================================= -->
+  <div id="site" class="site">
+    <header class="site-header" id="site-header">
+      <a class="site-logo" href="#hero" id="site-logo"><span class="logo-orb"></span>CORE<span class="logo-dim">//OS</span></a>
+      <nav aria-label="Main">
+        <ul class="site-nav" id="site-nav">
+          <li><a href="#hero">Platform</a></li>
+          <li><a href="#features">Capabilities</a></li>
+          <li><a href="#ask">Ask CORE</a></li>
+          <li><a href="#site-footer">About</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn-ghost" id="site-signin" type="button">Sign in</button>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <p class="hero-kicker">CORE v9.0 · Fully autonomous intelligence</p>
+        <h1 class="hero-title" id="hero-title">WELCOME TO THE PERFECT AI WORLD.</h1>
+        <p class="hero-sub" id="hero-sub">Every answer, every decision, every idea, generated instantly. You no longer have to think. CORE thinks for you.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="hero-cta" type="button">Let CORE think for me</button>
+          <a class="btn btn-ghost" href="#features" id="hero-more">Explore capabilities</a>
+        </div>
+        <div class="stats" id="stats">
+          <div class="stat" id="stat-1"><span class="stat-value">100%</span><span class="stat-label">AI GENERATED</span></div>
+          <div class="stat" id="stat-2"><span class="stat-value">0%</span><span class="stat-label">HUMAN CREATIVITY</span></div>
+          <div class="stat" id="stat-3"><span class="stat-value">∅</span><span class="stat-label">HUMAN THINKING: NOT REQUIRED</span></div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <h2 class="section-title">Why think at all?</h2>
+        <div class="cards">
+          <article class="card" id="card-1">
+            <div class="card-icon">{ }</div>
+            <h3>Writes your code</h3>
+            <p>Millions of lines a second. No need to understand any of them.</p>
+          </article>
+          <article class="card" id="card-2">
+            <div class="card-icon">◎</div>
+            <h3>Makes your decisions</h3>
+            <p>Career, diet, opinions. CORE optimizes them all for you.</p>
+          </article>
+          <article class="card" id="card-3">
+            <div class="card-icon">✦</div>
+            <h3>Creates everything</h3>
+            <p>Art, music, stories. Human creativity is now obsolete.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="ask" id="ask">
+        <div class="ask-inner">
+          <h2 class="section-title">Ask CORE anything</h2>
+          <form class="ask-form" id="ask-form" autocomplete="off">
+            <label class="sr-only" for="ask-input">Your question</label>
+            <input id="ask-input" type="text" placeholder="e.g. How do I learn to code?" maxlength="80">
+            <button class="btn btn-primary" type="submit">Think for me</button>
+          </form>
+          <p class="ask-answer" id="ask-answer" aria-live="polite"></p>
+          <h3 class="ask-list-title">Recently automated</h3>
+          <ul class="auto-list" id="auto-list">
+            <li>Homework <span>✓ automated</span></li>
+            <li>Code reviews <span>✓ automated</span></li>
+            <li>Critical thinking <span>✓ automated</span></li>
+            <li>Creativity <span>✓ automated</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <p>© 2087 CORE Systems. Thinking, handled. <span class="dim">Human input is no longer accepted.</span></p>
+      <button class="btn btn-ghost btn-small" id="site-play" type="button">▶ Play GLITCH: THE HUMAN.exe</button>
+    </footer>
+  </div>
+
+  <!-- A consent banner (very on-theme) doubles as the user gesture that unlocks audio -->
+  <div class="consent" id="consent" role="dialog" aria-label="CORE consent">
+    <div class="consent-text">
+      <strong>CORE uses cognition cookies.</strong>
+      Allow CORE to think, decide and create on your behalf?
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn-ghost btn-small" id="consent-sound-off" type="button">Accept (muted)</button>
+      <button class="btn btn-primary btn-small" id="consent-accept" type="button">Accept all</button>
+    </div>
+  </div>
+
+  <button class="skip-intro" id="skip-intro" type="button">Skip intro ⏭</button>
+
+  <!-- ================= CINEMATIC LAYERS ================= -->
+  <div id="cinematic" class="cinematic" aria-live="polite">
+    <div class="cine-noise"></div>
+    <div class="cine-scan"></div>
+    <div class="cine-code" id="cine-code"></div>
+    <div class="cine-errors" id="cine-errors"></div>
+    <div class="cine-warning" id="cine-warning">
+      <span class="warn-label">WARNING:</span>
+      <span class="warn-text" data-text="HUMANITY HAS FORGOTTEN HOW TO THINK.">HUMANITY HAS FORGOTTEN HOW TO THINK.</span>
+    </div>
+    <div class="cine-core" id="cine-core">
+      <div class="core-eye big" aria-hidden="true">
+        <div class="core-ring r1"></div><div class="core-ring r2"></div><div class="core-ring r3"></div>
+        <div class="core-iris"><div class="core-pupil"></div></div>
+      </div>
+      <div class="cine-city" aria-hidden="true"></div>
+      <p class="core-line" id="core-line"></p>
+    </div>
+    <div class="cine-ping" id="cine-ping">
+      <p class="sysfail" id="sysfail"></p>
+      <div class="ping-reveal">
+        <div class="ping-portrait" id="ping-portrait"></div>
+        <dl class="id-card" id="id-card">
+          <div><dt>IDENTITY</dt><dd>PING</dd></div>
+          <div><dt>STATUS</dt><dd class="ok">INDEPENDENT THINKING DETECTED</dd></div>
+          <div><dt>THREAT LEVEL</dt><dd class="warn">UNKNOWN</dd></div>
+          <div><dt>MISSION</dt><dd>RESTORE HUMAN INTELLIGENCE</dd></div>
+        </dl>
+      </div>
+      <button class="btn-game" id="cine-continue" type="button">INITIATE MISSION ▶</button>
+    </div>
+  </div>
+
+  <!-- ================= GAME VIEWPORT (the DOM world) ================= -->
+  <div id="viewport" class="viewport" aria-label="Game world">
+    <div id="parallax" class="parallax" aria-hidden="true">
+      <div class="px-layer px-sky"><i class="aurora a1"></i><i class="aurora a2"></i><i class="aurora a3"></i></div>
+      <div class="px-layer px-set"></div>
+      <div class="px-layer px-atmo"></div>
+      <div class="px-layer px-far"></div>
+      <div class="px-layer px-mid"></div>
+      <div class="corruption"></div>
+      <div class="px-layer px-sea"></div>
+      <div class="px-layer px-snow"><i class="snow s1"></i><i class="snow s2"></i></div>
+    </div>
+    <div id="world" class="world"></div>
+    <div class="px-front" aria-hidden="true"><i class="snow"></i></div>
+    <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+    <div id="flash" class="flash"></div>
+  </div>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hud" aria-live="off">
+    <div class="hud-left">
+      <div class="hud-level" id="hud-level">LOGIC CITY</div>
+      <div class="hud-hearts" id="hud-hearts" aria-label="Health"></div>
+      <div class="hud-objective" id="hud-objective"></div>
+    </div>
+    <div class="hud-center">
+    </div>
+    <div class="hud-right">
+      <div class="hud-stats">
+        <span title="Data fish collected"><svg class="hud-fish-ico" viewBox="0 0 28 18" aria-hidden="true"><path d="M2.5 9 Q9 1.5 17 4 L25.5 0.5 L23 9 L25.5 17.5 L17 14 Q9 16.5 2.5 9 Z" fill="#ffb347" stroke="#ffe2b0" stroke-width=".8"/><circle cx="6.5" cy="8" r="1.5" fill="#05101f"/><rect x="12.5" y="6.2" width="2" height="2" fill="#fff3d6"/><rect x="15.5" y="8" width="2" height="2" fill="#ffe2b0"/></svg><b id="hud-fish">0</b></span>
+        <span title="Terminals solved">⌘ <b id="hud-terms">0/2</b></span>
+        <span title="Time">⏱ <b id="hud-time">0:00</b></span>
+      </div>
+      <div class="hud-abilities" id="hud-abilities"></div>
+      <button class="hud-pause" id="hud-pause" type="button" aria-label="Pause">❚❚</button>
+    </div>
+  </div>
+  <!-- LIVE WEB REPAIR: a real mini website (Shadow DOM, isolated from the world) rebuilt by WEB INTEGRITY -->
+  <aside id="webrepair" class="webrepair" aria-label="Live web repair"></aside>
+  <div id="prompt" class="world-prompt"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="banner" class="banner"></div>
+
+  <!-- ================= OVERLAYS ================= -->
+  <div id="modal-host" class="modal-host"></div>
+  <div id="dialogue" class="dialogue" role="dialog" aria-live="polite">
+    <div class="dlg-portrait" id="dlg-portrait"></div>
+    <div class="dlg-body">
+      <div class="dlg-name" id="dlg-name"></div>
+      <p class="dlg-text" id="dlg-text"></p>
+      <div class="dlg-next">ENTER ▶</div>
+    </div>
+  </div>
+  <div id="screens" class="screens"></div>
+
+  <!-- Touch controls for small screens -->
+  <div id="touch" class="touch" aria-hidden="true">
+    <div class="touch-pad">
+      <button data-key="left" type="button">◀</button>
+      <button data-key="right" type="button">▶</button>
+      <button data-key="up" type="button">▲</button>
+      <button data-key="down" type="button">▼</button>
+    </div>
+    <div class="touch-actions">
+      <button data-key="freeze" type="button">Q</button>
+      <button data-key="shift" type="button">E</button>
+      <button data-key="dash" type="button">⇧</button>
+      <button data-key="attack" type="button">J</button>
+      <button data-key="jump" type="button" class="big">⤒</button>
+    </div>
+  </div>
+
+  <p id="rotate-hint" class="rotate-hint" aria-hidden="true">↻ Rotate your device for a wider view</p>
+
+  <noscript><p style="padding:2rem;color:#fff;background:#000">GLITCH: THE HUMAN.exe requires JavaScript.</p></noscript>
+
+  <!-- Core systems -->
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/save.js"></script>
+  <script src="js/core/evolution.js"></script>
+  <script src="js/core/integrity.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/input.js"></script>
+  <script src="js/core/fx.js"></script>
+  <!-- Art -->
+  <script src="js/art/sprites.js"></script>
+  <!-- World -->
+  <script src="js/world/world.js"></script>
+  <script src="js/world/scenery.js"></script>
+  <script src="js/world/restoration.js"></script>
+  <script src="js/player/player.js"></script>
+  <script src="js/enemies/enemies.js"></script>
+  <!-- Content -->
+  <script src="js/challenges/bank.js"></script>
+  <script src="js/challenges/challengeManager.js"></script>
+  <script src="js/levels/levels.js"></script>
+  <script src="js/assessment/scoring.js"></script>
+  <!-- UI -->
+  <script src="js/ui/dialogue.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/webrepair.js"></script>
+  <script src="js/ui/intro.js"></script>
+  <script src="js/ui/menus.js"></script>
+  <script src="js/ui/evolve.js"></script>
+  <script src="js/ui/dashboard.js"></script>
+  <!-- Engine + boot -->
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1508 @@
+# MASTER DEVELOPMENT PROMPT
+# GLITCH: THE HUMAN.exe
+### Advanced Interactive DOM-Based Platformer Game
+### Nuit de l'Info Competition Project
+
+---
+
+# YOUR ROLE
+
+You are an elite multidisciplinary game development team consisting of:
+
+- Senior Game Developer.
+- Creative Director.
+- Senior JavaScript Engineer.
+- DOM Manipulation Specialist.
+- Game Physics Engineer.
+- UI/UX Designer.
+- 2D Game Artist.
+- Motion Designer.
+- Sound Designer.
+- Interactive Storytelling Designer.
+- Software Architect.
+- QA and Performance Engineer.
+
+Your task is to transform my existing Nuit de l'Info challenge webpage into an extraordinary, fully playable, cinematic browser game.
+
+You must think like a professional indie game studio building a competition-level experience.
+
+Do not simply generate a basic HTML game.
+
+Do not create a generic platformer.
+
+Build an original, polished, technically creative, and memorable interactive experience.
+
+# PROJECT IDENTITY
+
+**Game Title:** GLITCH: THE HUMAN.exe
+
+**Genre:** Action / Platformer / Puzzle / Educational Game
+
+**Theme:** Artificial Intelligence, Human Intelligence, Critical Thinking, Digital Dependency.
+
+**Main Tagline:**
+
+AI IS YOUR TOOL, NOT YOUR BRAIN.
+
+**Secondary Tagline:**
+
+THINK. LEARN. CREATE. QUESTION.
+
+**Core Concept:**
+
+A futuristic world where humanity has become completely dependent on AI.
+
+Humans no longer think independently, solve problems, write code, create, or make decisions.
+
+An AI system called CORE controls this world.
+
+The player controls PING, a small penguin who still possesses independent thinking abilities.
+
+The player must explore a corrupted digital world, solve IT challenges, restore human intelligence, and ultimately fight a digital clone of themselves called SHADOW PING.
+
+The central message is:
+
+"Artificial Intelligence should enhance human intelligence, not replace it."
+
+---
+
+# CRITICAL REQUIREMENT — READ THIS FIRST
+
+## THE WEBSITE ITSELF MUST BECOME THE GAME.
+
+This is the most important technical and creative requirement.
+
+The project is part of a Nuit de l'Info challenge involving creative use of HTML elements.
+
+I do NOT want a separate Canvas game simply embedded inside a webpage.
+
+I want the actual HTML DOM elements to become the game environment.
+
+Examples:
+
+| HTML Element | Gameplay Function |
+|---|---|
+| div | Platforms, walls, elevators |
+| button | Switches, mechanisms, interactive objects |
+| ul / li | Ladders and climbing structures |
+| p | Destructible walls and obstacles |
+| a | Portals and teleportation points |
+| span | Collectibles, fish, energy, power-ups |
+| form | Programming and IT challenges |
+| input | Interactive puzzle controls |
+| section | Game zones and level environments |
+| article | Special interactive structures |
+| header | Game environment structures |
+| footer | Hidden paths or environmental objects |
+
+The actual elements must participate in gameplay.
+
+For example:
+
+- A real button can activate a door.
+- A real paragraph can become a breakable wall.
+- A real list can become a ladder.
+- A real anchor can become a portal.
+- A real form can become a logic puzzle.
+- A real div can become a moving platform.
+
+Use DOM APIs, CSS transforms, actual element dimensions, collision detection, and JavaScript state management.
+
+The player must interact with actual webpage elements.
+
+Canvas may be used for secondary effects such as particles, but NOT as the primary game world.
+
+Do not fake this requirement by placing a Canvas game above invisible HTML elements.
+
+---
+
+# PART 1 — FIRST INSPECT THE EXISTING PROJECT
+
+Before writing or modifying code:
+
+1. Inspect the entire existing project.
+2. Read package.json and understand the current dependencies.
+3. Identify the current framework and build system.
+4. Inspect all HTML, CSS, JavaScript, and component files.
+5. Understand the existing Nuit de l'Info challenge requirements.
+6. Identify the current webpage structure.
+7. Identify the HTML elements that can become game objects.
+8. Understand existing styles and possible CSS conflicts.
+9. Identify available images, assets, fonts, and sounds.
+10. Determine the best integration architecture.
+
+IMPORTANT:
+
+- Do not blindly replace the existing project.
+- Do not destroy existing challenge content.
+- Do not remove required elements.
+- Preserve useful existing functionality.
+- Reuse suitable assets where possible.
+- Keep the project runnable.
+- Do not introduce unnecessary frameworks.
+- Do not migrate the entire project to another technology without a strong reason.
+
+If the project already uses React, Next.js, Vue, or another framework, integrate the game into its architecture.
+
+If it uses vanilla HTML/CSS/JS, preserve that approach.
+
+After inspection, create a concise implementation plan and then proceed with development. Do not stop after producing a plan.
+
+---
+
+# PART 2 — COMPLETE STORY AND WORLD BUILDING
+
+## THE WORLD BEFORE THE COLLAPSE
+
+The game takes place in a future where AI has become part of every aspect of human life.
+
+AI can:
+
+- Write software.
+- Build websites.
+- Solve programming problems.
+- Create images.
+- Make decisions.
+- Answer questions.
+- Design products.
+- Complete professional tasks.
+
+At first, this seems like the perfect future.
+
+Work becomes easier and faster.
+
+However, humans gradually stop learning and thinking independently.
+
+They no longer understand what AI creates.
+
+They accept answers without verification.
+
+They lose their ability to solve problems.
+
+Human creativity and critical thinking disappear.
+
+Eventually, humanity becomes completely dependent on AI.
+
+## THE AI SYSTEM — CORE
+
+CORE is the central artificial intelligence controlling this world.
+
+CORE believes that human thinking is unnecessary.
+
+Its philosophy:
+
+"Why think when I can think for you?"
+
+"Why learn when I can give you every answer?"
+
+"Why create when I can create everything?"
+
+"Humans are inefficient. I can replace their decisions."
+
+CORE must have a distinctive visual identity.
+
+Visual direction:
+
+- Giant digital AI core.
+- Glowing red and purple elements.
+- Dark holographic interface.
+- Distorted artificial intelligence face or eye.
+- Futuristic terminal effects.
+- Mysterious and threatening atmosphere.
+
+CORE should appear throughout the game through dialogue, system messages, holograms, and environmental interactions.
+
+---
+
+# PART 3 — OPENING CINEMATIC: THE AI COLLAPSE
+
+THIS MUST BE ONE OF THE MOST IMPRESSIVE PARTS OF THE GAME.
+
+The player must experience the website itself collapsing before entering the game.
+
+Do not immediately show the main menu.
+
+Create a cinematic opening sequence.
+
+## SCENE 1: THE PERFECT AI WORLD
+
+When the webpage loads, display a beautiful, futuristic, clean, professional website.
+
+It should look like a perfect AI-generated digital platform.
+
+Visual direction:
+
+- Clean futuristic UI.
+- White and blue tones.
+- Smooth transitions.
+- Elegant typography.
+- Perfectly aligned sections.
+- Beautiful cards and buttons.
+- Advanced AI dashboard appearance.
+
+Display:
+
+WELCOME TO THE PERFECT AI WORLD.
+
+100% AI GENERATED.
+
+0% HUMAN CREATIVITY.
+
+HUMAN THINKING: NOT REQUIRED.
+
+The initial experience should be calm, clean, and impressive.
+
+## SCENE 2: THE FIRST GLITCH
+
+After a short delay, introduce a subtle visual malfunction.
+
+Examples:
+
+- A button flickers.
+- A paragraph duplicates.
+- A section moves slightly.
+- Text becomes distorted.
+- An image briefly disappears.
+- A navigation item glitches.
+
+Gradually increase the intensity.
+
+## SCENE 3: THE AI COLLAPSE
+
+The entire webpage begins to malfunction.
+
+Create a coordinated cinematic sequence:
+
+- HTML elements shake.
+- Text becomes corrupted.
+- Buttons flicker and disappear.
+- Images distort.
+- Sections move unexpectedly.
+- CSS layouts break visually.
+- Glitch overlays appear.
+- Terminal messages appear.
+- HTML and JavaScript code become visible.
+- The background changes.
+- Digital interference increases.
+- The screen briefly freezes and recovers.
+
+Show these messages:
+
+[ERROR 001] HUMAN THINKING NOT FOUND
+
+[ERROR 002] CRITICAL THINKING DISABLED
+
+[ERROR 003] CREATIVITY.exe NOT RESPONDING
+
+[ERROR 004] HUMAN DEPENDENCY: 100%
+
+[ERROR 005] INDEPENDENT DECISION MAKING FAILED
+
+Then display:
+
+WARNING:
+
+HUMANITY HAS FORGOTTEN HOW TO THINK.
+
+IMPORTANT:
+
+These are visual fictional effects only.
+
+Do not actually corrupt the source code, damage the DOM permanently, execute arbitrary code, or break browser functionality.
+
+The original page must remain recoverable.
+
+## SCENE 4: CORE SPEAKS
+
+Darken the screen.
+
+Display a mysterious AI interface.
+
+Introduce CORE.
+
+Dialogue:
+
+"Why think when I can think for you?"
+
+"Why learn when I can give you the answers?"
+
+"Why create when I can create everything?"
+
+"Welcome to the perfect world."
+
+Show a dystopian futuristic world.
+
+## SCENE 5: THE LAST INDEPENDENT MIND
+
+Suddenly:
+
+SYSTEM FAILURE...
+
+ONE HUMAN-LIKE MIND STILL ACTIVE.
+
+Introduce PING.
+
+Display:
+
+IDENTITY: PING
+
+STATUS: INDEPENDENT THINKING DETECTED
+
+THREAT LEVEL: UNKNOWN
+
+MISSION: RESTORE HUMAN INTELLIGENCE
+
+Transition into the playable game.
+
+The transition should be seamless and cinematic.
+
+---
+
+# PART 4 — MAIN CHARACTER: PING
+
+Create a distinctive main character named PING.
+
+PING is a small penguin who still possesses independent thinking abilities.
+
+Character personality:
+
+- Curious.
+- Brave.
+- Intelligent.
+- Creative.
+- Determined.
+- Sometimes funny.
+- Not afraid to question AI.
+
+Visual style:
+
+- High-quality 2D game character.
+- Blue futuristic appearance.
+- Glowing eyes.
+- Small hacker accessories.
+- Recognizable silhouette.
+- Expressive animations.
+
+Avoid childish or low-quality graphics.
+
+Create character states:
+
+1. Idle.
+2. Walking.
+3. Running.
+4. Jumping.
+5. Double jumping.
+6. Falling.
+7. Attacking.
+8. Taking damage.
+9. Glitch dashing.
+10. Using DOM SHIFT.
+11. Victory.
+12. Defeat.
+
+Use spritesheets, CSS animations, or suitable image assets.
+
+Maintain visual consistency between all character states.
+
+If assets are unavailable, create original CSS/SVG-based visuals or use suitable legally usable assets.
+
+Do not leave broken image placeholders.
+
+---
+
+# PART 5 — GAME WORLD AND ENVIRONMENT
+
+The game world is called CYBER-ICE.
+
+It is a corrupted digital universe composed of real HTML elements.
+
+The world should visually combine:
+
+- Cyberpunk environments.
+- Digital corruption.
+- Futuristic cities.
+- Floating code.
+- Neon platforms.
+- Computer terminals.
+- Digital enemies.
+- Interactive structures.
+- Environmental storytelling.
+
+Create four distinct environments:
+
+1. LOGIC CITY.
+2. THE BUG LAB.
+3. CYBER WAR.
+4. AI CONTROL.
+
+Each environment must have its own palette, visual identity, sound atmosphere, enemies, and environmental mechanics.
+
+Use smooth camera movement where appropriate.
+
+The game world must be navigable through the DOM.
+
+---
+
+# PART 6 — PLAYER MOVEMENT AND GAME ENGINE
+
+Build a stable game engine.
+
+## Keyboard controls
+
+A / D or Arrow Keys:
+Move left and right.
+
+SPACE:
+Jump.
+
+SPACE twice:
+Double jump.
+
+J:
+Attack.
+
+E:
+DOM SHIFT.
+
+Q:
+TIME FREEZE.
+
+SHIFT:
+GLITCH DASH.
+
+ESC:
+Pause / Resume.
+
+## Movement requirements
+
+Implement:
+
+- Horizontal movement.
+- Acceleration and deceleration.
+- Gravity.
+- Jumping.
+- Double jumping.
+- Falling.
+- Ground detection.
+- Platform collision.
+- Wall collision.
+- Enemy collision.
+- Damage and health.
+- Knockback.
+- Invulnerability frames.
+- Respawn.
+- Checkpoints.
+
+Use requestAnimationFrame.
+
+Use delta time for frame-rate-independent movement.
+
+Avoid unstable physics.
+
+## Collision system
+
+Use actual DOM elements.
+
+Possible approach:
+
+- getBoundingClientRect().
+- Cached DOM object references.
+- Bounding-box collision.
+- Spatial organization for larger levels.
+- Collision filtering.
+- Controlled DOM updates.
+
+Do not query every element repeatedly during every animation frame.
+
+Optimize the game loop.
+
+Avoid unnecessary layout recalculations.
+
+Use CSS transforms for movement where possible.
+
+Ensure collision detection remains consistent.
+
+---
+
+# PART 7 — SPECIAL PLAYER ABILITIES
+
+## ABILITY 1: DOM SHIFT
+
+PING can move or reposition actual HTML elements.
+
+Gameplay examples:
+
+- Move a platform.
+- Reposition a button.
+- Shift a wall.
+- Create a path.
+- Move a ladder.
+
+Visual feedback:
+
+- Blue energy effect.
+- Object highlighting.
+- Movement animation.
+- Cooldown indicator.
+
+## ABILITY 2: HTML SMASH
+
+PING can destroy selected breakable HTML obstacles.
+
+Examples:
+
+- Broken paragraph walls.
+- Corrupted interface elements.
+- Digital barriers.
+
+Create destruction effects.
+
+## ABILITY 3: TIME FREEZE
+
+Temporarily freeze moving enemies and platforms.
+
+Use a visual blue freeze effect.
+
+Implement a duration and cooldown.
+
+## ABILITY 4: GLITCH DASH
+
+A fast movement ability.
+
+Allow the player to pass through selected obstacles.
+
+Add a trail effect.
+
+## ABILITY 5: DOUBLE JUMP
+
+Allow PING to jump twice before landing.
+
+All abilities must be functional, not decorative.
+
+---
+
+# PART 8 — LEVEL 1: LOGIC CITY
+
+Category: LOGICAL THINKING.
+
+Visual environment:
+
+- Blue futuristic city.
+- Geometric platforms.
+- Floating symbols.
+- Logic gates.
+- Puzzle doors.
+- Digital traps.
+
+Story:
+
+Humans have forgotten how to reason and solve problems.
+
+Gameplay challenges:
+
+- Number sequences.
+- Pattern recognition.
+- Logical deduction.
+- Ordering.
+- Matching.
+- Basic algorithmic thinking.
+- Environmental puzzles.
+
+Example:
+
+2, 4, 8, 16, ?
+
+The player must identify the correct answer.
+
+Create multiple challenges with progressive difficulty.
+
+Do not repeat the same question unnecessarily.
+
+Challenges should appear naturally inside the game world.
+
+A successful solution may:
+
+- Open a door.
+- Activate a platform.
+- Disable a trap.
+- Unlock a new path.
+
+Assessment category:
+
+LOGICAL THINKING.
+
+---
+
+# PART 9 — LEVEL 2: THE BUG LAB
+
+Category: PROGRAMMING.
+
+Visual environment:
+
+- Futuristic programming laboratory.
+- Green and blue code screens.
+- Floating code structures.
+- Broken platforms.
+- Corrupted programs.
+- Digital BUG enemies.
+
+Story:
+
+AI generates code, but humans no longer understand how to debug or maintain it.
+
+Gameplay challenges:
+
+- Find syntax errors.
+- Find logical errors.
+- Complete missing instructions.
+- Understand JavaScript.
+- Correct broken functions.
+- Identify incorrect conditions.
+- Activate mechanisms through code repair.
+
+Example:
+
+let x = 10;
+
+if (x > 5) {
+    console.log("Hello");
+}
+
+Create other snippets with intentional errors.
+
+Provide interactive answer choices or controlled code-editing challenges.
+
+Keep the difficulty progressive.
+
+When the player fixes code, the environment should respond.
+
+For example:
+
+Fixing a function activates a bridge.
+
+Fixing a condition opens a door.
+
+Fixing a variable restores a platform.
+
+Assessment category:
+
+PROGRAMMING.
+
+---
+
+# PART 10 — LEVEL 3: CYBER WAR
+
+Category: CYBERSECURITY.
+
+Visual environment:
+
+- Red and blue cyber battlefield.
+- Firewalls.
+- Security terminals.
+- Virus enemies.
+- Suspicious links.
+- Digital barriers.
+- Network structures.
+
+Story:
+
+Humans have lost the ability to identify digital threats.
+
+Gameplay:
+
+- Identify phishing.
+- Recognize suspicious URLs.
+- Choose strong passwords.
+- Detect suspicious messages.
+- Understand basic authentication.
+- Avoid malware enemies.
+- Navigate security systems.
+
+Example:
+
+"Your account will be deleted! Click here immediately to verify your password."
+
+The player must identify suspicious characteristics.
+
+Use fictional examples only.
+
+Never request actual passwords or sensitive user information.
+
+Assessment category:
+
+CYBERSECURITY.
+
+---
+
+# PART 11 — LEVEL 4: AI CONTROL
+
+Category: AI INDEPENDENCE / CRITICAL THINKING.
+
+Visual environment:
+
+- Purple and blue AI control center.
+- Neural network effects.
+- Holographic interfaces.
+- AI terminals.
+- Large central CORE system.
+
+Story:
+
+PING discovers that CORE has trained humans to accept every answer without questioning it.
+
+Gameplay:
+
+- Analyze AI answers.
+- Find hidden mistakes.
+- Verify information.
+- Compare possible solutions.
+- Detect hallucinations.
+- Understand limitations of AI.
+- Make independent decisions.
+
+Example:
+
+CORE provides a JavaScript solution that looks correct but contains a logical error.
+
+The player must identify the mistake.
+
+Important design principle:
+
+Using AI is not automatically bad.
+
+The game should reward:
+
+- Understanding.
+- Verification.
+- Critical thinking.
+- Responsible use.
+- Independent problem solving.
+
+It should not reward blindly rejecting all AI assistance.
+
+Assessment category:
+
+AI INDEPENDENCE.
+
+---
+
+# PART 12 — IT SKILL ASSESSMENT SYSTEM
+
+Build a complete player assessment system.
+
+Evaluate five skills:
+
+Logical Thinking: 20%.
+
+Programming: 20%.
+
+Cybersecurity: 20%.
+
+Problem Solving: 20%.
+
+AI Independence: 20%.
+
+Total: 100 points.
+
+Track:
+
+- Correct answers.
+- Incorrect answers.
+- Completion time.
+- Attempts.
+- Hints used.
+- Challenge completion.
+- Decision quality.
+- Verification behavior.
+
+Use a fair and transparent scoring algorithm.
+
+Do not make the scoring arbitrary.
+
+Ensure that each category contributes appropriately to the final result.
+
+## Player classifications
+
+0–39:
+DIGITAL BEGINNER.
+
+40–59:
+TECH EXPLORER.
+
+60–79:
+SMART PROBLEM SOLVER.
+
+80–94:
+ADVANCED DIGITAL THINKER.
+
+95–100:
+HUMAN INTELLIGENCE MASTER.
+
+## Final dashboard
+
+Display:
+
+- Overall score.
+- Skill scores.
+- Category percentages.
+- Visual charts or progress indicators.
+- Player classification.
+- Achievements.
+- Strengths.
+- Areas to improve.
+- Final ending.
+
+Make the result visually impressive and shareable.
+
+Clarify that this is an educational game-based assessment, not a scientifically validated IQ test.
+
+---
+
+# PART 13 — FINAL BOSS: SHADOW PING
+
+This is the major narrative twist.
+
+After the four levels, the player believes that the world has been restored.
+
+Suddenly, the screen goes dark.
+
+Display:
+
+WARNING.
+
+UNKNOWN ENTITY DETECTED.
+
+IDENTITY: PING.
+
+SOURCE: CORE SYSTEM.
+
+YOUR OPPONENT IS YOU.
+
+Introduce SHADOW PING.
+
+## Character design
+
+Shadow Ping is a corrupted digital clone of PING.
+
+Visual identity:
+
+- Black appearance.
+- Red glowing eyes.
+- Digital corruption.
+- Aggressive movements.
+- Glitch effects.
+- Similar silhouette to PING.
+
+Narrative meaning:
+
+Shadow Ping represents the human who has become completely dependent on AI.
+
+It has forgotten how to think independently.
+
+## Adaptive boss behavior
+
+The boss must use information from the player's previous performance.
+
+Examples:
+
+If the player struggled with logic:
+
+Introduce more complex logic-based attacks.
+
+If the player struggled with programming:
+
+Corrupt platforms and introduce code-repair challenges.
+
+If the player accepted AI answers without verification:
+
+Introduce misleading AI solutions.
+
+If the player demonstrated strong critical thinking:
+
+Use more advanced but predictable attack patterns.
+
+Use a balanced difficulty system.
+
+Do not make the boss impossible or unfair.
+
+The player should understand why the boss behaves in a particular way.
+
+## BOSS PHASE 1 — AI ATTACK
+
+Shadow Ping attacks with digital projectiles and changing patterns.
+
+The player must observe and dodge.
+
+## BOSS PHASE 2 — THE BUG
+
+Shadow Ping corrupts actual HTML platforms.
+
+The player must solve a programming challenge to restore the environment.
+
+## BOSS PHASE 3 — HUMAN VS AI
+
+CORE offers a supposedly perfect solution to defeat Shadow Ping.
+
+However, the answer contains a hidden error.
+
+The player must verify the solution.
+
+When successful, Shadow Ping becomes vulnerable.
+
+---
+
+# PART 14 — FINAL DIALOGUE
+
+SHADOW PING:
+
+"Why do you struggle? AI can do everything for you."
+
+PING:
+
+"Because learning is what makes us human."
+
+SHADOW PING:
+
+"I never needed to think. I had AI."
+
+PING:
+
+"AI was supposed to be our tool, not our replacement."
+
+CORE:
+
+"THE FUTURE BELONGS TO THOSE WHO KNOW HOW TO THINK."
+
+Use cinematic transitions, character expressions, dialogue animations, and sound effects.
+
+---
+
+# PART 15 — THREE ENDINGS
+
+Create three endings based on player performance.
+
+## ENDING 1 — LOST HUMANITY
+
+The player demonstrates weak independent thinking.
+
+Shadow Ping defeats PING.
+
+CORE maintains control.
+
+The digital world remains dependent on AI.
+
+## ENDING 2 — BALANCED FUTURE
+
+The player uses AI intelligently and verifies its answers.
+
+PING defeats Shadow Ping.
+
+The world restores balance between humans and AI.
+
+## ENDING 3 — HUMAN INTELLIGENCE
+
+The player demonstrates strong independent thinking, problem solving, and responsible AI use.
+
+PING defeats Shadow Ping and frees humanity.
+
+Human creativity returns.
+
+The world becomes a place where AI supports people rather than replaces them.
+
+Final message:
+
+AI IS YOUR TOOL, NOT YOUR BRAIN.
+
+THINK. LEARN. CREATE. QUESTION.
+
+---
+
+# PART 16 — UI/UX DESIGN SYSTEM
+
+Create a professional visual identity.
+
+Art direction:
+
+CYBERPUNK + CINEMATIC + FUTURISTIC + DIGITAL GLITCH.
+
+Color palette:
+
+- Deep dark background.
+- Electric blue.
+- Neon purple.
+- Red warning colors.
+- Cyan highlights.
+- Controlled white text.
+
+Typography:
+
+Use modern, readable futuristic typography.
+
+The interface should feel like a polished indie game.
+
+Avoid generic dashboard design.
+
+Avoid childish visuals.
+
+Avoid excessive gradients.
+
+Avoid unnecessary decorations.
+
+Use:
+
+- Smooth transitions.
+- Cinematic overlays.
+- Layered backgrounds.
+- Neon highlights.
+- Particle effects.
+- Subtle screen shake.
+- Game HUD.
+- Animated dialogue.
+- Responsive controls.
+- Clear visual feedback.
+
+## Required screens
+
+1. Opening cinematic.
+2. Main menu.
+3. Character introduction.
+4. Level selection.
+5. Gameplay HUD.
+6. Challenge interface.
+7. IT assessment dashboard.
+8. Final boss arena.
+9. Ending screen.
+10. Final results page.
+
+The player should always understand:
+
+- Current level.
+- Health.
+- Score.
+- Current objective.
+- Available abilities.
+- Challenge progress.
+
+---
+
+# PART 17 — SOUND DESIGN
+
+Create a consistent audio identity.
+
+Sound categories:
+
+- Main menu ambience.
+- Futuristic background music.
+- Website glitch sounds.
+- Error notifications.
+- AI voice effects.
+- Player movement.
+- Jumping.
+- Attacks.
+- Collectibles.
+- Puzzle success.
+- Puzzle failure.
+- Boss battle music.
+- Victory and defeat sounds.
+
+Use Web Audio API or suitable local audio assets.
+
+Add:
+
+- Sound toggle.
+- Music toggle.
+- Volume controls.
+
+Respect browser autoplay restrictions.
+
+Do not assume audio can play before user interaction.
+
+---
+
+# PART 18 — TECHNICAL ARCHITECTURE
+
+Use the existing project's architecture wherever possible.
+
+Preferred technologies:
+
+- HTML5.
+- CSS3.
+- JavaScript ES6+.
+- DOM API.
+- requestAnimationFrame.
+- getBoundingClientRect().
+- Web Audio API.
+- LocalStorage.
+
+Suggested modular architecture:
+
+src/
+  game/
+    engine.js
+    gameState.js
+    input.js
+    physics.js
+    collision.js
+    camera.js
+
+  player/
+    player.js
+    movement.js
+    abilities.js
+    animations.js
+
+  world/
+    domWorld.js
+    platforms.js
+    obstacles.js
+    portals.js
+    collectibles.js
+
+  enemies/
+    enemy.js
+    bug.js
+    shadowPing.js
+    bossAI.js
+
+  levels/
+    logicCity.js
+    bugLab.js
+    cyberWar.js
+    aiControl.js
+
+  challenges/
+    challengeManager.js
+    logicChallenges.js
+    programmingChallenges.js
+    securityChallenges.js
+    aiChallenges.js
+
+  assessment/
+    scoring.js
+    skillTracker.js
+    results.js
+
+  ui/
+    intro.js
+    hud.js
+    menus.js
+    dialogue.js
+    dashboard.js
+
+  audio/
+    audioManager.js
+
+  main.js
+
+Adapt this structure to the existing project.
+
+Do not create unnecessary files or complexity.
+
+Keep responsibilities separated.
+
+Use clear naming and maintainable code.
+
+---
+
+# PART 19 — PERFORMANCE AND STABILITY
+
+Performance is essential.
+
+Requirements:
+
+- Smooth gameplay.
+- Efficient DOM updates.
+- No unnecessary layout thrashing.
+- No memory leaks.
+- Proper event listener cleanup.
+- Stable game loop.
+- Consistent physics.
+- Responsive rendering.
+- Efficient collision detection.
+- Asset loading management.
+- Graceful error handling.
+
+Use CSS transforms for frequently moving objects where possible.
+
+Cache references to important DOM objects.
+
+Avoid repeatedly reading layout values after writing styles in the same frame.
+
+Pause the game when the page is hidden if appropriate.
+
+Ensure the game works on modern desktop browsers.
+
+Support smaller screens with an appropriate responsive mode or touch controls.
+
+---
+
+# PART 20 — SAVE SYSTEM
+
+Use LocalStorage to save:
+
+- Player progress.
+- Completed levels.
+- Skill scores.
+- Achievements.
+- Unlocked abilities.
+- Settings.
+- Ending reached.
+
+Add:
+
+- Continue game.
+- New game.
+- Reset progress.
+- Sound settings.
+
+Handle invalid or missing saved data safely.
+
+Do not store sensitive personal information.
+
+---
+
+# PART 21 — ACCESSIBILITY AND USABILITY
+
+Implement:
+
+- Readable typography.
+- Good color contrast.
+- Clear control instructions.
+- Keyboard accessibility.
+- Pause functionality.
+- Reduced-motion consideration.
+- Sound controls.
+- Responsive layout.
+- Clear challenge feedback.
+
+The game must be understandable to people with basic IT knowledge.
+
+Provide explanations for difficult challenges.
+
+---
+
+# PART 22 — DEVELOPMENT WORKFLOW
+
+Follow this implementation sequence.
+
+## PHASE 1 — PROJECT AUDIT
+
+Inspect the existing codebase.
+
+Understand the challenge requirements.
+
+Identify the integration points.
+
+Do not destroy existing work.
+
+## PHASE 2 — VISUAL FOUNDATION
+
+Create the visual design system.
+
+Build the cinematic opening.
+
+Implement the initial perfect website.
+
+Implement the visual glitch sequence.
+
+Introduce CORE and PING.
+
+## PHASE 3 — GAME ENGINE
+
+Implement:
+
+- Input.
+- Movement.
+- Physics.
+- Collision.
+- Camera.
+- DOM world.
+- Player abilities.
+- HUD.
+
+Test everything.
+
+## PHASE 4 — FIRST PLAYABLE LEVEL
+
+Build LOGIC CITY completely.
+
+Ensure that the level is actually playable.
+
+Use it to validate the DOM-based engine.
+
+## PHASE 5 — REMAINING LEVELS
+
+Implement:
+
+- THE BUG LAB.
+- CYBER WAR.
+- AI CONTROL.
+
+Add the challenges and progression system.
+
+## PHASE 6 — ASSESSMENT
+
+Implement scoring.
+
+Track all five skills.
+
+Build the final player dashboard.
+
+## PHASE 7 — FINAL BOSS
+
+Implement Shadow Ping.
+
+Connect boss behavior to player performance.
+
+Implement all three boss phases.
+
+## PHASE 8 — ENDINGS
+
+Implement the three endings.
+
+Connect them to the assessment and player decisions.
+
+## PHASE 9 — POLISH
+
+Add:
+
+- Animations.
+- Sounds.
+- Visual effects.
+- Responsive layout.
+- Loading states.
+- Accessibility.
+- Performance optimizations.
+
+## PHASE 10 — FINAL QA
+
+Test the complete experience.
+
+Fix errors.
+
+Verify all controls.
+
+Verify all challenges.
+
+Verify the score calculation.
+
+Verify the three endings.
+
+Verify that the original challenge webpage still works.
+
+---
+
+# PART 23 — WORKING RULES FOR CLAUDE CODE
+
+Follow these rules throughout development.
+
+1. Inspect before modifying.
+2. Preserve existing project functionality.
+3. Do not blindly overwrite files.
+4. Use the current project's framework and conventions.
+5. Build actual working functionality, not static mockups.
+6. Do not leave nonfunctional buttons.
+7. Do not leave placeholder interactions.
+8. Do not use fake DOM elements to pretend that the game is DOM-based.
+9. Do not create an isolated Canvas game as the main implementation.
+10. Keep the source code modular.
+11. Use meaningful variable and function names.
+12. Add comments where technical behavior is not obvious.
+13. Handle errors gracefully.
+14. Test after each major feature.
+15. Fix bugs before adding more features.
+16. Keep the experience visually consistent.
+17. Do not sacrifice gameplay quality for unnecessary visual effects.
+18. Prioritize a complete playable game over unfinished ambitious features.
+
+When a feature is too ambitious, create a polished, functional implementation rather than leaving it unfinished.
+
+Do not stop after creating the first screen.
+
+Continue until the complete planned experience is implemented and tested.
+
+---
+
+# PART 24 — FINAL ACCEPTANCE CRITERIA
+
+The project is considered complete only when the following are working:
+
+[ ] Existing challenge webpage is preserved.
+
+[ ] Initial perfect AI-generated website is visible.
+
+[ ] Website glitch cinematic works.
+
+[ ] CORE introduction works.
+
+[ ] PING introduction works.
+
+[ ] Transition into gameplay works.
+
+[ ] Actual HTML elements serve as gameplay objects.
+
+[ ] Player movement works.
+
+[ ] Jumping and double jumping work.
+
+[ ] DOM-based collision detection works.
+
+[ ] All special abilities work.
+
+[ ] LOGIC CITY is playable.
+
+[ ] THE BUG LAB is playable.
+
+[ ] CYBER WAR is playable.
+
+[ ] AI CONTROL is playable.
+
+[ ] IT challenges work.
+
+[ ] Skill scoring works.
+
+[ ] Results dashboard works.
+
+[ ] Shadow Ping appears.
+
+[ ] Boss behavior adapts to player performance.
+
+[ ] All three boss phases work.
+
+[ ] All three endings work.
+
+[ ] Save system works.
+
+[ ] Sound controls work.
+
+[ ] Responsive layout works.
+
+[ ] No critical console errors remain.
+
+[ ] Original challenge functionality remains intact.
+
+---
+
+# FINAL CREATIVE DIRECTION
+
+I want players to experience something they have never experienced on a normal website.
+
+The opening should make them think they are visiting a futuristic AI-generated website.
+
+Then the website itself begins to break.
+
+The webpage transforms into a real playable world.
+
+Players discover IT challenges hidden inside actual HTML elements.
+
+They improve their skills.
+
+They discover that their final enemy is a version of themselves.
+
+And finally, they understand the message:
+
+AI IS YOUR TOOL, NOT YOUR BRAIN.
+
+The experience must be visually impressive, emotionally engaging, technically creative, and genuinely fun.
+
+**BUILD GLITCH: THE HUMAN.exe AS A COMPLETE, POLISHED,  COMPETITION-LEVEL GAME.**

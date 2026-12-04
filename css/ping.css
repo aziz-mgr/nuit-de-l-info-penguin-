@@ -1,0 +1,305 @@
+/* =====================================================================
+   PING.CSS — PING's character design, five evolution forms, facial
+   expressions and every animation state.
+   One SVG rig (js/art/sprites.js): parts tagged `x vN` only exist in
+   form N, so the face, silhouette and animation rig are shared by all
+   forms. Animated parts use transform-box: view-box with origins in SVG
+   user units, so armour added to a wing never shifts its pivot.
+   Only transform / opacity animate continuously (compositor friendly).
+   ===================================================================== */
+
+/* ---------------- palettes (deep navy + electric blue identity) ---------------- */
+.penguin {
+  --p-body: #163d86; --p-sheen: #2f7bff; --p-rim: #7cc4ff;
+  --p-belly: #eaf6ff; --p-belly-sh: rgba(70,130,200,.24);
+  --p-visor: #05112b; --p-eye: #62d6ee; --p-eye-glow: #3ee6ff; --p-eg: 1.2px;
+  --p-acc: #3ee6ff; --p-acc2: #9fe6ff; --p-red: #ff3d6e;
+  --p-armor: #1b2d56; --p-armor-hi: #6d8fd0; --p-core: #4cc3dd;
+  --p-beak: #ffb347; --p-beak2: #d9781c; --p-foot: #ffa53a; --p-gear: #0d1a38;
+  --env: transparent;
+}
+/* 1 · LOGIC — brighter cyan, geometric armour, neural circuitry */
+.penguin.pf-1 { --p-body: #123a8c; --p-sheen: #2f8bff; --p-rim: #8fe9ff; --p-eye: #3ee6ff; --p-eg: 2.6px;
+  --p-acc: #3ee6ff; --p-acc2: #c9f8ff; --p-armor: #0d2c6e; --p-armor-hi: #3ee6ff; --p-core: #7ff3ff; }
+/* 2 · CYBER — hacker gear, neon-green code */
+.penguin.pf-2 { --p-body: #0f2a5e; --p-sheen: #1f6bff; --p-rim: #58f7b6; --p-visor: #02140e; --p-eye: #5ff5d2; --p-eye-glow: #34f5a2; --p-eg: 2.8px;
+  --p-acc: #34f5a2; --p-acc2: #b4ff4b; --p-armor: #0a1f1c; --p-armor-hi: #34f5a2; --p-core: #5dffb4; --p-gear: #06140f; }
+/* 3 · GUARDIAN — blue steel armour, red + cyan defence lights */
+.penguin.pf-3 { --p-body: #12306e; --p-sheen: #2f7bff; --p-rim: #9fdcff; --p-eye: #7ff0ff; --p-eye-glow: #3ee6ff; --p-eg: 3.2px;
+  --p-acc: #3ee6ff; --p-acc2: #ff6b8e; --p-armor: #2b57ad; --p-armor-hi: #d4efff; --p-core: #9ff6ff; }
+/* 4 · ULTIMATE — violet + cyan energy, premium white-violet armour */
+.penguin.pf-4 { --p-body: #1c1d66; --p-sheen: #7a5cff; --p-rim: #d4c2ff; --p-belly: #f6f2ff; --p-belly-sh: rgba(140,110,230,.22);
+  --p-visor: #0c0628; --p-eye: #f2ecff; --p-eye-glow: #b48bff; --p-eg: 4.5px;
+  --p-acc: #b48bff; --p-acc2: #3ee6ff; --p-armor: #2c2070; --p-armor-hi: #efe6ff; --p-core: #ffffff; }
+/* SHADOW PING — same silhouette, black body, red eyes */
+.penguin.shadow { --p-body: #0a0910; --p-sheen: #2a0a18; --p-rim: #ff3d6e; --p-belly: #251722; --p-belly-sh: rgba(255,61,110,.12);
+  --p-eye: #ff3d6e; --p-eye-glow: #ff3d6e; --p-beak: #5a1a2a; --p-beak2: #3a0e1a; --p-foot: #5a1a2a; --p-visor: #1a0006; --p-acc: #8b5cf6; --p-gear: #14061a; --p-core: #ff3d6e; }
+
+/* PING picks up the light of the world he stands in (rim + ground glow; no filters) */
+.viewport.theme-logic .penguin { --env: #3ee6ff; }
+.viewport.theme-buglab .penguin { --env: #34f5a2; }
+.viewport.theme-cyber .penguin { --env: #ff3d6e; }
+.viewport.theme-ai .penguin { --env: #b48bff; }
+
+/* ---------------- form parts ---------------- */
+.penguin .x { display: none; }
+.penguin.pf-0 .v0, .penguin.pf-1 .v1, .penguin.pf-2 .v2, .penguin.pf-3 .v3, .penguin.pf-4 .v4 { display: inline; }
+
+/* ---------------- materials ---------------- */
+.penguin .p-shadow { fill: rgba(0,0,0,.45); }
+.penguin .p-envglow { fill: var(--env); opacity: .16; }
+.penguin .p-body { fill: var(--p-body); stroke: var(--p-rim); stroke-width: 1.3; }
+.penguin .p-sheen { fill: var(--p-sheen); opacity: .62; }
+.penguin .p-body-shade { fill: rgba(2,6,24,.38); }
+.penguin .p-env { fill: var(--env); opacity: .5; }
+.penguin .p-top-hi { fill: none; stroke: rgba(255,255,255,.38); stroke-width: 1; stroke-linecap: round; }
+.penguin .p-belly { fill: var(--p-belly); }
+.penguin .p-belly-shade { fill: var(--p-belly-sh); }
+.penguin .p-wing { fill: var(--p-body); stroke: var(--p-rim); stroke-width: 1.2; }
+.penguin .p-wing-hi { fill: none; stroke: rgba(255,255,255,.26); stroke-width: 1.1; stroke-linecap: round; }
+.penguin .p-foot { fill: var(--p-foot); stroke: rgba(0,0,0,.28); stroke-width: .6; }
+.penguin .p-beak { fill: var(--p-beak); }
+.penguin .p-beak-lo { fill: var(--p-beak2); }
+.penguin .p-beak-hi { fill: rgba(255,255,255,.5); }
+.penguin .p-visor { fill: var(--p-visor); stroke: var(--p-rim); stroke-width: .9; }
+.penguin .p-visor-hi { fill: none; stroke: rgba(255,255,255,.22); stroke-width: .9; stroke-linecap: round; }
+.penguin .p-eye { fill: var(--p-eye); filter: drop-shadow(0 0 var(--p-eg) var(--p-eye-glow)); }
+.penguin .p-eye-core { fill: #fff; opacity: .5; }
+.penguin.pf-0 .p-eye-core { opacity: .3; }
+.penguin.pf-4 .p-eye-core { opacity: .9; }
+.penguin .p-glint { fill: #fff; }
+.penguin .e-happy path, .penguin .e-x path, .penguin .e-squint path { fill: none; stroke: var(--p-eye); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 var(--p-eg) var(--p-eye-glow)); }
+.penguin .e-happy, .penguin .e-x, .penguin .e-squint { display: none; }
+.penguin .p-brows path { fill: none; stroke: var(--p-acc2); stroke-width: 1.3; stroke-linecap: round; opacity: .8; }
+.penguin.pf-0 .p-brows path { opacity: .55; }
+/* chest energy core */
+.penguin .p-core-ring { fill: var(--p-visor); stroke: var(--p-acc); stroke-width: .9; }
+.penguin .p-core-glow { fill: var(--p-core); filter: drop-shadow(0 0 2px var(--p-core)); }
+.penguin.pf-0 .p-core-glow { opacity: .5; filter: none; }
+.penguin .p-core-dia { fill: none; stroke: var(--p-acc2); stroke-width: .7; }
+/* headset (INITIAL, LOGIC, CYBER) */
+.penguin .p-band { fill: none; stroke: #22355f; stroke-width: 2.4; stroke-linecap: round; }
+.penguin .p-cup { fill: var(--p-gear); stroke: var(--p-acc); stroke-width: .6; }
+.penguin .p-led-strip, .penguin .p-mic-led { fill: var(--p-acc); filter: drop-shadow(0 0 2px var(--p-acc)); }
+.penguin .p-mic, .penguin .p-ant { fill: none; stroke: var(--p-gear); stroke-width: 1.6; stroke-linecap: round; }
+.penguin .p-tip { fill: var(--p-eye); animation: blink 1.4s steps(2) infinite; }
+.penguin .p-cup-hex { fill: rgba(62,230,255,.25); stroke: var(--p-acc); stroke-width: .6; }
+.penguin .p-prism { fill: var(--p-acc); filter: drop-shadow(0 0 2.5px var(--p-acc)); }
+/* LOGIC: neural circuitry, hex armour, orbiting halo */
+.penguin .p-neural path { fill: none; stroke: var(--p-acc); stroke-width: .7; stroke-linecap: round; }
+.penguin .p-neural circle { fill: var(--p-acc); }
+.penguin .p-plate-logic { fill: rgba(62,230,255,.13); stroke: var(--p-acc); stroke-width: .8; stroke-linejoin: round; }
+.penguin .p-wing-hex { fill: rgba(62,230,255,.16); stroke: var(--p-acc); stroke-width: .7; }
+.penguin.pf-4 .p-wing-hex { fill: rgba(180,139,255,.22); }
+.penguin .p-halo-ring { fill: none; stroke: var(--p-acc); stroke-width: .6; stroke-dasharray: 2 3; opacity: .55; }
+.penguin .p-halo-node { fill: var(--p-acc); filter: drop-shadow(0 0 2px var(--p-acc)); }
+/* CYBER: hood, monocle, code plate, wrist terminal, code stream */
+.penguin .p-hood > path:first-child { fill: var(--p-gear); stroke: var(--p-acc); stroke-width: .7; }
+.penguin .p-hood-trim { fill: none; stroke: var(--p-acc); stroke-width: .7; stroke-dasharray: 3 1.4; opacity: .85; }
+.penguin .p-mono circle { fill: rgba(52,245,162,.1); stroke: var(--p-acc); stroke-width: .8; }
+.penguin .p-mono path { fill: none; stroke: var(--p-acc); stroke-width: .6; }
+.penguin .p-plate-cyber path { fill: var(--p-armor); stroke: var(--p-acc); stroke-width: .8; }
+.penguin .p-code-tag { fill: var(--p-acc2); font: 800 3.6px var(--font-mono, monospace); text-anchor: middle; }
+.penguin .p-wrist rect { fill: var(--p-gear); stroke: var(--p-acc); stroke-width: .5; }
+.penguin .p-wrist circle { fill: var(--p-acc2); }
+.penguin .p-code text { fill: var(--p-acc); font: 800 5px var(--font-mono, monospace); opacity: 0; }
+.penguin.pf-4 .p-code text { fill: var(--p-acc2); }
+/* GUARDIAN: helmet + crest, chest armour, pauldrons, boots, shield, defence ring */
+.penguin .p-helm > path:first-child { fill: var(--p-armor); stroke: var(--p-armor-hi); stroke-width: .8; }
+.penguin .p-crest { fill: var(--p-red); filter: drop-shadow(0 0 2px var(--p-red)); }
+.penguin .p-helm-line { fill: none; stroke: rgba(255,255,255,.4); stroke-width: .8; stroke-linecap: round; }
+.penguin .p-helm-red { stroke: var(--p-red); stroke-width: 1.2; stroke-linecap: round; }
+.penguin .p-plate-guard path:first-child { fill: var(--p-armor); stroke: var(--p-armor-hi); stroke-width: .8; }
+.penguin .p-guard-stripe { fill: none; stroke: var(--p-red); stroke-width: 1; stroke-linecap: round; }
+.penguin .p-pauldron { fill: var(--p-armor); stroke: var(--p-armor-hi); stroke-width: .8; }
+.penguin .p-boot { fill: var(--p-armor); stroke: var(--p-armor-hi); stroke-width: .5; }
+.penguin .p-shield > path:first-child { fill: rgba(62,230,255,.2); stroke: var(--p-acc); stroke-width: 1; filter: drop-shadow(0 0 2.5px var(--p-acc)); }
+.penguin .p-shield-in { fill: none; stroke: var(--p-red); stroke-width: .7; }
+.penguin .p-ring { fill: none; stroke: var(--p-acc); stroke-width: .8; opacity: .6; }
+/* ULTIMATE: wings, crown, halo, diamond core, premium plate */
+.penguin .p-ewing path { fill: rgba(180,139,255,.3); stroke: var(--p-acc2); stroke-width: .6; stroke-linejoin: round; }
+.penguin .p-ewing .p-ew-line { fill: none; stroke: #fff; stroke-width: .5; opacity: .7; }
+.penguin .p-crown path { fill: #e9ddff; stroke: var(--p-acc); stroke-width: .7; filter: drop-shadow(0 0 2.5px var(--p-acc)); }
+.penguin .p-crown circle { fill: var(--p-acc2); }
+.penguin .p-halo-ult { fill: none; stroke: var(--p-acc2); stroke-width: 1; filter: drop-shadow(0 0 2.5px var(--p-acc2)); }
+.penguin .p-plate-ult path:first-child { fill: var(--p-armor); stroke: var(--p-armor-hi); stroke-width: .8; }
+.penguin .p-ult-lines { fill: none; stroke: var(--p-acc2); stroke-width: .8; stroke-linecap: round; }
+
+/* ---------------- rig: pivots in SVG user units ---------------- */
+.penguin g, .penguin path, .penguin ellipse, .penguin circle, .penguin text { transform-box: view-box; }
+.penguin .g-body { transform-origin: 32px 70px; }
+.penguin .wing-l { transform-origin: 17px 35px; }
+.penguin .wing-r { transform-origin: 47px 35px; }
+.penguin .foot-l { transform-origin: 25px 66px; }
+.penguin .foot-r { transform-origin: 40px 66px; }
+.penguin .p-eyes { transform-origin: 33.8px 21.7px; }
+.penguin .brow-l { transform-origin: 27.7px 13.8px; }
+.penguin .brow-r { transform-origin: 39.9px 13.7px; }
+.penguin .p-beak-lo { transform-origin: 35px 30.6px; }
+.penguin .p-halo { transform-origin: 32px 22px; }
+.penguin .p-ewing-l { transform-origin: 21px 39px; }
+.penguin .p-ewing-r { transform-origin: 43px 39px; }
+.penguin .p-ring { transform-origin: 32px 71px; }
+.penguin .p-shield { transform-origin: 57px 48.6px; }
+.penguin .p-core-glow { transform-origin: 33px 44px; }
+.penguin .p-halo-ult { transform-origin: 32px -4px; }
+
+/* ---------------- always-on life (all states) ---------------- */
+.penguin .p-eyes { animation: pgEyes 6.4s ease-in-out infinite; }
+.penguin .p-core-glow { animation: pgCore 2.2s ease-in-out infinite; }
+.penguin .p-neural { animation: pgPulse 2.6s ease-in-out infinite; }
+.penguin .p-halo { animation: pgSpin 14s linear infinite; }
+.penguin .p-code text { animation: pgCode 2.6s linear infinite; }
+.penguin .p-code text:nth-child(2) { animation-delay: -.7s; }
+.penguin .p-code text:nth-child(3) { animation-delay: -1.4s; }
+.penguin .p-code text:nth-child(4) { animation-delay: -2s; }
+.penguin .p-ring { animation: pgRingPulse 2.4s ease-in-out infinite; }
+.penguin .p-shield { animation: pgShield 2.8s ease-in-out infinite; }
+.penguin .p-ewing-l { animation: pgWingL 2.4s ease-in-out infinite; }
+.penguin .p-ewing-r { animation: pgWingR 2.4s ease-in-out infinite; }
+.penguin .p-halo-ult { animation: pgHalo 2.4s ease-in-out infinite; }
+.penguin .p-crest, .penguin .p-prism { animation: pgPulse 1.8s ease-in-out infinite; }
+
+/* blink + glance around; glow eyes */
+@keyframes pgEyes {
+  0%, 30% { transform: translateX(0) scaleY(1); }
+  34%, 46% { transform: translateX(.8px) scaleY(1); }
+  50%, 88% { transform: translateX(0) scaleY(1); }
+  90.5% { transform: scaleY(.1); } 93% { transform: scaleY(1); }
+  95% { transform: scaleY(.1); } 97.5%, 100% { transform: scaleY(1); }
+}
+@keyframes pgCore { 50% { transform: scale(1.28); opacity: .75; } }
+@keyframes pgPulse { 50% { opacity: .45; } }
+@keyframes pgSpin { to { transform: rotate(360deg); } }
+@keyframes pgCode { 0% { transform: translateY(4px); opacity: 0; } 20% { opacity: .9; } 80% { opacity: .6; } 100% { transform: translateY(-12px); opacity: 0; } }
+@keyframes pgRingPulse { 50% { transform: scale(1.12); opacity: .25; } }
+@keyframes pgShield { 50% { transform: scale(1.06); opacity: .8; } }
+@keyframes pgWingL { 50% { transform: rotate(-9deg); } }
+@keyframes pgWingR { 50% { transform: rotate(9deg); } }
+@keyframes pgHalo { 50% { transform: translateY(-1.2px); opacity: .7; } }
+
+/* ---------------- state animations ---------------- */
+/* idle: breathing, gentle wing sway */
+.st-idle .g-body { animation: pgBreathe 2.4s ease-in-out infinite; }
+.st-idle .wing-l { animation: pgSwayL 2.4s ease-in-out infinite; }
+.st-idle .wing-r { animation: pgSwayR 2.4s ease-in-out infinite; }
+/* walk / run: waddle, steps, swinging wings; run leans in with determined brows */
+.st-walk .g-body { animation: pgWaddle .42s ease-in-out infinite; }
+.st-walk .foot-l, .st-run .foot-l { animation: pgStepL .42s ease-in-out infinite; }
+.st-walk .foot-r, .st-run .foot-r { animation: pgStepR .42s ease-in-out infinite; }
+.st-walk .wing-l { animation: pgSwingL .42s ease-in-out infinite; }
+.st-walk .wing-r { animation: pgSwingR .42s ease-in-out infinite; }
+.st-run .g-body { animation: pgWaddle .26s ease-in-out infinite; }
+.st-run .foot-l, .st-run .foot-r { animation-duration: .26s; }
+.st-run .sprite { transform: rotate(8deg); }
+.st-run.face-left .sprite { transform: rotate(-8deg); }
+.st-run .wing-l { transform: rotate(-38deg); animation: pgFlapL .18s linear infinite; }
+.st-run .wing-r { transform: rotate(38deg); animation: pgFlapR .18s linear infinite; }
+.st-run .brow-l, .st-attack .brow-l, .st-dash .brow-l { transform: translateY(.8px) rotate(10deg); }
+.st-run .brow-r, .st-attack .brow-r, .st-dash .brow-r { transform: translateY(.8px) rotate(-10deg); }
+/* jump: take-off stretch, wings up, feet tucked */
+.st-jump .sprite { animation: pgStretch .28s cubic-bezier(.2,.9,.3,1.3); }
+.st-jump .wing-l { transform: rotate(48deg); } .st-jump .wing-r { transform: rotate(-48deg); }
+.st-jump .foot-l { transform: rotate(-18deg); } .st-jump .foot-r { transform: rotate(18deg); }
+/* double jump: flip + energy ring burst */
+.st-double .flip { animation: pgFlip .38s cubic-bezier(.3,.7,.3,1); }
+.st-double.face-left .flip { animation-name: pgFlipL; }
+.st-double .wing-l { transform: rotate(64deg); } .st-double .wing-r { transform: rotate(-64deg); }
+/* fall: flapping wings, wide eyes, raised brows, dangling feet */
+.st-fall .wing-l { animation: pgFlutterL .16s linear infinite; }
+.st-fall .wing-r { animation: pgFlutterR .16s linear infinite; }
+.st-fall .p-eyes { animation: none; transform: scale(1.1); }
+.st-fall .p-brows { transform: translateY(-1.2px); }
+.st-fall .foot-l { transform: rotate(12deg) translateY(1px); } .st-fall .foot-r { transform: rotate(-12deg) translateY(1px); }
+/* land: squash + recover */
+.st-land .sprite { animation: pgSquash .16s ease-out; }
+.st-land .wing-l { transform: rotate(-20deg); } .st-land .wing-r { transform: rotate(20deg); }
+/* climb */
+.st-climb .g-body { animation: pgClimb .3s linear infinite; }
+.st-climb .wing-l { transform: rotate(120deg); } .st-climb .wing-r { transform: rotate(-120deg); }
+/* attack (HTML SMASH): wind-up, strike, follow-through; beak shout */
+.st-attack .wing-r { animation: pgSlash .2s cubic-bezier(.3,0,.2,1); }
+.st-attack .sprite { animation: pgLunge .2s ease-out; }
+.st-attack .p-beak-lo { transform: translateY(1.2px) rotate(8deg); }
+.st-attack .p-eyes, .st-dash .p-eyes { animation: none; transform: scaleY(.72); }
+/* DOM SHIFT: hover, wings raised, chest core blazing, pulse rings */
+.st-shift .sprite { animation: pgHover .5s ease-in-out infinite; filter: drop-shadow(0 0 10px var(--fx-c, #3ee6ff)); }
+.st-shift .wing-l { transform: rotate(84deg); } .st-shift .wing-r { transform: rotate(-84deg); }
+.st-shift .p-core-glow, .st-freeze .p-core-glow { animation: none; transform: scale(1.6); filter: drop-shadow(0 0 4px var(--p-core)); }
+.st-shift .penguin, .st-freeze .penguin { --p-eg: 5px; }
+/* GLITCH DASH: smear + chromatic after-images */
+.st-dash .sprite { transform: skewX(-18deg) scaleX(1.25) scaleY(.85); filter: drop-shadow(-12px 0 0 rgba(62,230,255,.5)) drop-shadow(-24px 0 0 rgba(139,92,246,.35)) drop-shadow(-36px 0 0 rgba(191,239,255,.18)); }
+.st-dash.face-left .sprite { transform: skewX(18deg) scaleX(1.25) scaleY(.85); filter: drop-shadow(12px 0 0 rgba(62,230,255,.5)) drop-shadow(24px 0 0 rgba(139,92,246,.35)) drop-shadow(36px 0 0 rgba(191,239,255,.18)); }
+.st-dash .wing-l { transform: rotate(-34deg); } .st-dash .wing-r { transform: rotate(34deg); }
+/* TIME FREEZE: wings flung open, ice ring */
+.st-freeze .sprite { animation: pgCast .42s cubic-bezier(.2,.9,.3,1.2); }
+.st-freeze .wing-l { transform: rotate(104deg); } .st-freeze .wing-r { transform: rotate(-104deg); }
+.st-freeze .p-eyes { animation: none; transform: scale(1.12); }
+/* damage: recoil + red alert + squeezed eyes */
+.st-hurt .sprite { animation: pgHurt .3s linear; }
+.st-hurt .penguin { --p-rim: #ff3d6e; --p-eye: #ff8fa6; --p-eye-glow: #ff3d6e; }
+.st-hurt .e-open, .st-defeat .e-open, .st-victory .e-open { display: none; }
+.st-hurt .e-squint { display: inline; }
+.st-hurt .wing-l { transform: rotate(30deg); } .st-hurt .wing-r { transform: rotate(-30deg); }
+/* victory: hop, wings waving, happy eyes, open beak */
+.st-victory .sprite { animation: pgVictory .62s cubic-bezier(.3,.6,.4,1) infinite; }
+.st-victory .wing-l { transform: rotate(104deg); animation: pgWaveL .31s ease-in-out infinite alternate; }
+.st-victory .wing-r { transform: rotate(-104deg); animation: pgWaveR .31s ease-in-out infinite alternate; }
+.st-victory .e-happy { display: inline; }
+.st-victory .p-beak-lo { transform: translateY(1.4px) rotate(10deg); }
+.st-victory .p-brows { transform: translateY(-1px); }
+/* defeat: tumble over, desaturate, X eyes */
+.st-defeat .sprite { transform: rotate(90deg) translate(-20px, -10px); filter: grayscale(1) brightness(.6) drop-shadow(0 0 6px #bfefff); transition: transform .5s; }
+.st-defeat .e-x { display: inline; }
+.st-defeat .wing-l { transform: rotate(20deg); } .st-defeat .wing-r { transform: rotate(-20deg); }
+/* invulnerability frames */
+.actor.blink .sprite { animation: iframes .12s steps(2) infinite; }
+
+/* one-shot energy rings (double jump, DOM SHIFT, TIME FREEZE) */
+.actor .sprite::after, .ping-fig .sprite::after { content: ""; position: absolute; left: 50%; top: 56%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;
+  border: 2px solid var(--fx-c, #3ee6ff); opacity: 0; pointer-events: none; }
+.st-double .sprite::after { animation: pgRing .4s ease-out; }
+.st-shift .sprite::after { animation: pgRing .6s ease-out infinite; }
+.st-freeze .sprite::after { border-color: #dff8ff; box-shadow: 0 0 14px #3ee6ff, inset 0 0 10px #3ee6ff; animation: pgRing .45s ease-out; }
+
+@keyframes pgBreathe { 50% { transform: scale(1.025, .965); } }
+@keyframes pgSwayL { 50% { transform: rotate(5deg); } }
+@keyframes pgSwayR { 50% { transform: rotate(-5deg); } }
+@keyframes pgWaddle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) translateY(-1.4px); } }
+@keyframes pgStepL { 0%, 100% { transform: translateY(0) rotate(-14deg); } 50% { transform: translateY(-3px) rotate(14deg); } }
+@keyframes pgStepR { 0%, 100% { transform: translateY(-3px) rotate(14deg); } 50% { transform: translateY(0) rotate(-14deg); } }
+@keyframes pgSwingL { 0%, 100% { transform: rotate(12deg); } 50% { transform: rotate(-10deg); } }
+@keyframes pgSwingR { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-12deg); } }
+@keyframes pgFlapL { 50% { transform: rotate(-24deg); } }
+@keyframes pgFlapR { 50% { transform: rotate(24deg); } }
+@keyframes pgStretch { 0% { transform: scale(1.14, .84); } 45% { transform: scale(.86, 1.16); } 100% { transform: none; } }
+@keyframes pgSquash { 0% { transform: scale(1.2, .8); } 60% { transform: scale(.96, 1.05); } 100% { transform: none; } }
+@keyframes pgFlip { from { transform: rotate(0); } to { transform: rotate(-360deg); } }
+@keyframes pgFlipL { from { transform: scaleX(-1) rotate(0); } to { transform: scaleX(-1) rotate(-360deg); } }
+@keyframes pgFlutterL { 50% { transform: rotate(72deg); } }
+@keyframes pgFlutterR { 50% { transform: rotate(-72deg); } }
+@keyframes pgClimb { 50% { transform: translateY(-3px); } }
+@keyframes pgSlash { 0% { transform: rotate(24deg); } 30% { transform: rotate(30deg); } 62% { transform: rotate(-150deg); } 82% { transform: rotate(-128deg); } 100% { transform: rotate(-40deg); } }
+@keyframes pgLunge { 0% { transform: translateX(-2px) rotate(-4deg); } 55% { transform: translateX(4px) rotate(5deg); } 100% { transform: translateX(3px); } }
+@keyframes pgHover { 50% { transform: translateY(-3px); } }
+@keyframes pgCast { 0% { transform: scale(.9, 1.08); } 50% { transform: scale(1.12, .92) translateY(-2px); } 100% { transform: none; } }
+@keyframes pgHurt { 0%, 100% { transform: none; } 25% { transform: translateX(-5px) rotate(-9deg); } 75% { transform: translateX(5px) rotate(8deg); } }
+@keyframes pgVictory { 0%, 100% { transform: none; } 18% { transform: scale(1.08, .9); } 50% { transform: translateY(-15px) scale(.95, 1.06); } 82% { transform: scale(1.06, .93); } }
+@keyframes pgWaveL { from { transform: rotate(92deg); } to { transform: rotate(122deg); } }
+@keyframes pgWaveR { from { transform: rotate(-92deg); } to { transform: rotate(-122deg); } }
+@keyframes pgRing { from { transform: scale(.3); opacity: .95; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes iframes { 50% { opacity: .25; } }
+
+/* ---------------- PING as a figure (menus, gallery, cinematic) ---------------- */
+.ping-fig { position: relative; width: 64px; height: 74px; }
+.ping-fig .sprite { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.ping-fig .flip { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.ping-fig svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.ping-fig.face-left .flip { transform: scaleX(-1); }
+/* locked forms: a silhouette with a faint outline */
+.ping-fig.locked .penguin { filter: brightness(0) drop-shadow(0 0 1.5px rgba(191,239,255,.7)); }
+.ping-fig.locked .penguin * { animation: none !important; }
+
+/* reduced motion: PING stays still (state poses still apply) */
+body.reduce-motion .penguin *, body.reduce-motion .ping-fig .sprite, body.reduce-motion .ping-fig .flip { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .penguin .p-halo, .penguin .p-code text, .penguin .p-ewing-l, .penguin .p-ewing-r { animation: none; } }
